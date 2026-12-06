@@ -1,0 +1,49 @@
+[editor]
+line_wrapping=true
+line_break_column=82
+auto_continue_multiline=true
+
+[file_prefs]
+final_new_line=true
+ensure_convert_new_lines=false
+strip_trailing_spaces=false
+replace_tabs=false
+
+[indentation]
+indent_width=4
+indent_type=1
+indent_hard_tab_width=8
+detect_indent=false
+detect_indent_width=false
+indent_mode=2
+
+[project]
+name=trabalhoPOO
+base_path=/home/pedro/Área de trabalho/Projetos/trabalhoPOO
+description=
+file_patterns=
+
+[long line marker]
+long_line_behaviour=1
+long_line_column=82
+
+[files]
+current_page=5
+FILE_NAME_0=116;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2FMain.java;0;4
+FILE_NAME_1=133;None;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2FtrabalhoPOO.geany;0;4
+FILE_NAME_2=218;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Fexececoes%2FArquivoException.java;0;4
+FILE_NAME_3=332;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Fexececoes%2FAndroideInvalidoException.java;0;4
+FILE_NAME_4=370;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Fexececoes%2FAtividadeNaoPermitidaException.java;0;4
+FILE_NAME_5=231;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Fexececoes%2FAlmoxarifadoException.java;0;4
+
+[VTE]
+last_dir=/home/pedro
+
+[build-menu]
+EX_00_LB=_Executar
+EX_00_CM=java -cp "%p/trabalho_poo/bin" Main
+EX_00_WD=
+JavaFT_00_LB=_Compilar
+JavaFT_00_CM=javac -d "%p/trabalho_poo/bin" -sourcepath "%p/trabalho_poo/src" "%p/trabalho_poo/src/Main.java"
+JavaFT_00_WD=
+filetypes=Java;
