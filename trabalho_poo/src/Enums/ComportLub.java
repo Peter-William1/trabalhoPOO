@@ -14,7 +14,7 @@ public enum ComportLub {
         return estado;
     }
 
-    public ComportLub verificaEstado(int lubri){
+    public static ComportLub verificaEstado(int lubri){
         if (lubri<50){
             return RESSECADO;
         }

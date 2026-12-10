@@ -1,4 +1,7 @@
-package Modelos;
+import Enums.ComportBat;
+import Enums.ComportEst;
+import Enums.ComportInt;
+import Enums.ComportLub;
 
 public abstract class Androide {
     private String nome;
@@ -10,12 +13,13 @@ public abstract class Androide {
     private int integridade;
 
 
+
     public Androide(String nome, int experiencia, int bateria,int lubrificacao, int estabilidade){
         this.nome = nome;
         this.experiencia=experiencia;
         this.bateria=bateria;
         this.lubrificacao=lubrificacao;
-        this.integridade=bateria+lubrificacao+estabilidade;
+        this.integridade=(bateria+lubrificacao+estabilidade)/3;
     }
 
     public void exibirInformacoes(){
@@ -29,6 +33,15 @@ public abstract class Androide {
                 "\n Integridade: " + this.integridade);
 
 
+    }
+
+    public void exibirEstadoAtual(){
+        System.out.println("Integridade" + ComportInt.verificaEstado(this.integridade)
+                        + "\n Bateria" + ComportBat.verificaEstado(this.bateria)
+                        + "\n Lubrificação" + ComportLub.verificaEstado(this.lubrificacao)
+                        + "\n Estabilidade:" + ComportEst.verificaEstado(this.estabilidade)
+
+        );
     }
 
 

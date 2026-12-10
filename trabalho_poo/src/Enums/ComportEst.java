@@ -13,7 +13,7 @@ public enum ComportEst {
         return estado;
     }
 
-    public ComportEst verificaEstado(int estabilidade){
+    public static ComportEst verificaEstado(int estabilidade){
         if (estabilidade<50){
             return INSTAVEL;
         }

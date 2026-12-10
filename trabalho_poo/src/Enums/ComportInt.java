@@ -13,7 +13,7 @@ public enum ComportInt {
         return estado;
     }
 
-    public ComportInt verificaEstado(int integridade){
+    public static ComportInt verificaEstado(int integridade){
         if (integridade > 70) {
             return OPERACIONAL;
         }

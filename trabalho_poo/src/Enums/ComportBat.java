@@ -14,7 +14,7 @@ public enum ComportBat {
         return estado;
     }
 
-    public ComportBat verificaEstado(int bateria){
+    public static ComportBat verificaEstado(int bateria){
         if (bateria < 50) {
             return BATBAIXA;
         }
