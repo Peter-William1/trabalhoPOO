@@ -11,7 +11,7 @@ public abstract class Androide {
     private int lubrificacao;
     private int estabilidade;
     private int integridade;
-
+    private Boolean ativo=false;
 
 
     public Androide(String nome, int experiencia, int bateria,int lubrificacao, int estabilidade){
@@ -20,6 +20,7 @@ public abstract class Androide {
         this.bateria=bateria;
         this.lubrificacao=lubrificacao;
         this.integridade=(bateria+lubrificacao+estabilidade)/3;
+        this.ativo= true;
     }
 
     public void exibirInformacoes(){
@@ -43,6 +44,8 @@ public abstract class Androide {
 
         );
     }
+
+
 
 
 
