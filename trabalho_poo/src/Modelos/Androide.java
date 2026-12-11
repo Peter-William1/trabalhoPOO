@@ -12,13 +12,14 @@ public abstract class Androide {
     private Boolean ativo=false;
 
 
-    public Androide(String nome, int experiencia, int bateria,int lubrificacao, int estabilidade){
+    public Androide(String nome, int experiencia, int bateria,int lubrificacao, int estabilidade, int nivel){
         this.nome = nome;
         this.experiencia=experiencia;
         this.bateria=bateria;
         this.lubrificacao=lubrificacao;
         this.integridade=(bateria+lubrificacao+estabilidade)/3;
-        this.ativo= true;
+        this.nivel = nivel;
+        this.ativo= verificaAtivo();
     }
 
     public void exibirInformacoes(){
@@ -70,11 +71,11 @@ public abstract class Androide {
     public void verificaTreinar(){
         if (verificaAtivo()){
             if (this.integridade < 40 ){
-                System.out.println("Integridade baixa demais para realizar essa ação!");
+                System.out.println("Integridade insuficiente para realizar essa ação!");
             }else if (this.bateria < 20 ){
-                System.out.println("Bateria baixa demais para realizar essa ação!");
+                System.out.println("Bateria insuficiente para realizar essa ação!");
             }else if (lubrificacao <20) {
-                System.out.println("Lubrificação baixa demais para realizar essa ação!");
+                System.out.println("Lubrificação insuficiente para realizar essa ação!");
             }else{
                 int modificador = ModificadorNivel.getModificador(this.nivel);
                 treinarNoCircuito(modificador);
@@ -83,6 +84,24 @@ public abstract class Androide {
         System.out.println("Androide Desativado!");
     }
 
+
+    public void mapearSetor(int modificador){}
+
+    public void verificaMapear(){
+        if (verificaAtivo()){
+            if (this.integridade <= 20){
+                System.out.println("Integridade insuficiente para realizar essa ação!");
+            }else if (this.bateria < 15){
+                System.out.println("Bateria insuficiente para realizar essa ação!");
+            }else if (this.lubrificacao < 15){
+                System.out.println("Lubrificação insuficiente para realizar essa ação!");
+            }else {
+                int modificador = ModificadorNivel.getModificador(this.nivel);
+                mapearSetor(modificador);
+            }
+
+        }
+    }
 
 
 
