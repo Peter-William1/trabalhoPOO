@@ -28,10 +28,8 @@ long_line_behaviour=1
 long_line_column=82
 
 [files]
-current_page=1
-FILE_NAME_0=0;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Fexececoes%2FAlmoxarifadoException.java;0;4
-FILE_NAME_1=533;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2FEntradaSaidaCSV%2FLeitorCSV.java;0;4
-FILE_NAME_2=504;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Fexececoes%2FArquivoException.java;0;4
+current_page=0
+FILE_NAME_0=2186;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2FEntradaSaidaCSV%2FLeitorCSV.java;0;4
 
 [VTE]
 last_dir=/home/pedro

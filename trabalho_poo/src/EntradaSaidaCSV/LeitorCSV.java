@@ -38,10 +38,8 @@ public class LeitorCSV{
 		boolean primeiraLinha = true;
 		String linha;
 		
-		try{
-			BufferedReader leitor = new BufferedReader((new FileReader(arquivoCSV));
+		try(BufferedReader leitor = Files.newBufferedReader(Path.of(arquivoCSV), StandardCharsets.UTF_8)){
 			
-
 			while ((linha = leitor.readLine()) != null) {
 				numLinha++;
 				//pula primeira linha de cabeçalho
@@ -69,20 +67,18 @@ public class LeitorCSV{
 				}
 				catch(ArquivoException e){
 					System.err.println(e.getMessage());
-					
-					System.err.println(ArquivoException(CAMINHO_ARQUIVO, 
-														"Não foi possivel ler o arquivo",
-														e.getMessage()));
 				}	
 			}
 		}
+		catch (MalformedInputException e){
+			System.err.println(new ArquivoException(CAMINHO_ARQUIVO,
+                                                    "Codificação inválida - O arquivo deve estar em UTF-8",
+                                                    e.getMessage()));
+        }
 		catch (IOException e){
             System.err.println(new ArquivoException(CAMINHO_ARQUIVO,
                                                     "Não foi possível ler o arquivo",
-                                                    e.getMessage());
-		}
-		finally{
-			leitor.close();
+                                                    e.getMessage()));
 		}
 	}
 	
