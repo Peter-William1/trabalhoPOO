@@ -24,6 +24,8 @@ public class LeitorCSV{
 		List<String> modelosValidos = new ArrayList<>();
 		List<String> insumosValidos = new ArrayList<>();
 		
+		List<String[]> registrosValidos = new ArrayList<>();
+		
 	public LeitorCSV(){
 		this.numLinha = 0;
 		this.modelosValidos = List.of("FALCAO", "FALCAO_ORBITAL", "HOLO", "SENTINELA", "NAUTILUS", "TITA");
@@ -32,7 +34,7 @@ public class LeitorCSV{
 		
 	}
 		
-	public void lerArquivo(String arquivoCSV){
+	public List<String[]> lerArquivo(String arquivoCSV){
 		this.CAMINHO_ARQUIVO = arquivoCSV;
 		this.numLinha = 0;
 		boolean primeiraLinha = true;
@@ -63,7 +65,7 @@ public class LeitorCSV{
 					}
 					
 					validarLinha(colunas, numLinha);
-					
+					registrosValidos.add(colunas);
 				}
 				catch(ArquivoException e){
 					System.err.println(e.getMessage());
@@ -80,6 +82,7 @@ public class LeitorCSV{
                                                     "Não foi possível ler o arquivo",
                                                     e.getMessage()));
 		}
+		return registrosValidos;
 	}
 	
 	private void validarLinha(String[] colunas, int numLinha) throws ArquivoException{
