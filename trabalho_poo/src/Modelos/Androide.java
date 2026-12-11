@@ -11,6 +11,9 @@ public abstract class Androide {
     private int nivel;
     private Boolean ativo=false;
 
+    private Boolean podeRecarregar=true;
+    private Boolean podeDisputar=true;
+
 
     public Androide(String nome, int experiencia, int bateria,int lubrificacao, int estabilidade, int nivel){
         this.nome = nome;
@@ -66,6 +69,24 @@ public abstract class Androide {
         return true;
     }
 
+    public void recarregar(){}
+
+    public verificaRecarregar(){
+        if(verificaAtivo()){
+            if (!this.podeRecarregar){
+                System.out.println("Recarga recente! Realize outra ação antes de recarregar!");
+            }
+            if(this.bateria >=90){
+                System.out.println("Bateria com carga acima de 90%!");
+            }else {
+                recarregar();
+            }
+
+            this.podeRecarregar = false;
+        }
+    }
+
+
     public void treinarNoCircuito(int modificador){}
 
     public void verificaTreinar(){
@@ -79,6 +100,7 @@ public abstract class Androide {
             }else{
                 int modificador = ModificadorNivel.getModificador(this.nivel);
                 treinarNoCircuito(modificador);
+                this.podeRecarregar = true;
             }
         }
         System.out.println("Androide Desativado!");
@@ -98,10 +120,59 @@ public abstract class Androide {
             }else {
                 int modificador = ModificadorNivel.getModificador(this.nivel);
                 mapearSetor(modificador);
+                this.podeRecarregar = true;
             }
 
         }
     }
+
+    public void executarDiagnostico(int modificador){}
+
+    public void verificaDiagnostico(){
+        if (verificaAtivo()){
+            if (this.integridade <= 20){
+                System.out.println("Integridade insuficiente para realizar essa ação!");
+            }else if (this.bateria < 50){
+                System.out.println("Bateria insuficiente para realizar essa ação!");
+            }else if (this.lubrificacao < 50){
+                System.out.println("Lubrificação insuficiente para realizar essa ação!");
+            }else {
+                int modificador = ModificadorNivel.getModificador(this.nivel);
+                executarDiagnostico(modificador);
+                this.podeRecarregar = true;
+            }
+
+        }
+    }
+
+    public void atualizaPodeDisputar(){
+        if (this.nivel > 0 && (this.nivel%15)==0){
+
+        }
+    }
+
+    public void disputarCompRobotica(int modificador){}
+
+    public void verDisputaRob(){
+        if (verificaAtivo()){
+            if(!this.podeDisputar){
+                System.out.println("Você ja disputou nessa categoria!");
+            }else if(this.integridade <=40){
+                System.out.println("integridade insuficiente para realizar esta ação!");
+            }else if(this.bateria <50){
+                System.out.println("Bateria insuficiente para realizar esta ação!");
+            }else if(this.lubrificacao <50){
+                System.out.println("Bateria insuficiente para realizar esta ação!");
+            }else if(this.nivel > 0 && (this.nivel%15)==0){
+                int modificador = ModificadorNivel.getModificador(this.nivel);
+                disputarCompRobotica(modificador);
+            }
+        }
+    }
+
+    public void atualizarFirmware(){}
+
+
 
 
 
