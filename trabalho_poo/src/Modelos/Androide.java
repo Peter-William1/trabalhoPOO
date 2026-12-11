@@ -1,7 +1,4 @@
-import Enums.ComportBat;
-import Enums.ComportEst;
-import Enums.ComportInt;
-import Enums.ComportLub;
+import Enums.*;
 
 public abstract class Androide {
     private String nome;
@@ -11,6 +8,7 @@ public abstract class Androide {
     private int lubrificacao;
     private int estabilidade;
     private int integridade;
+    private int nivel;
     private Boolean ativo=false;
 
 
@@ -44,6 +42,49 @@ public abstract class Androide {
 
         );
     }
+    public void atualizaIntegridade(){
+        if (this.bateria == 0){
+            this.integridade = 0;
+        }
+        else if (this.estabilidade == 0){
+            this.integridade = 0;
+        }
+        else if (this.lubrificacao == 0){
+            this.integridade = 0;
+        }
+        else{
+            this.integridade=(this.bateria+this.lubrificacao+this.estabilidade)/3;
+        }
+    }
+
+    public Boolean verificaAtivo(){
+        if(this.integridade == 0){
+            this.ativo = false;
+            return false;
+        }
+        return true;
+    }
+
+    public void treinarNoCircuito(int modificador){}
+
+    public void verificaTreinar(){
+        if (verificaAtivo()){
+            if (this.integridade < 40 ){
+                System.out.println("Integridade baixa demais para realizar essa ação!");
+            }else if (this.bateria < 20 ){
+                System.out.println("Bateria baixa demais para realizar essa ação!");
+            }else if (lubrificacao <20) {
+                System.out.println("Lubrificação baixa demais para realizar essa ação!");
+            }else{
+                int modificador = ModificadorNivel.getModificador(this.nivel);
+                treinarNoCircuito(modificador);
+            }
+        }
+        System.out.println("Androide Desativado!");
+    }
+
+
+
 
 
 
