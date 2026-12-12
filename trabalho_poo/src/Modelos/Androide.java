@@ -35,6 +35,10 @@ public abstract class Androide {
         return nome;
     }
 
+    public int getNivel() {
+        return nivel;
+    }
+
     public void exibirInformacoes(){
         System.out.println("---INFORMACOES---" +
                 "\n Nome: " + this.nome +

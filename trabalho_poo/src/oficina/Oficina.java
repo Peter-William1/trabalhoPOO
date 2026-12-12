@@ -3,24 +3,40 @@ package oficina;
 import Modelos.Falcao;
 import excecoes.AndroideInvalidoException;
 
-import java.util.HashSet;
-import java.util.Scanner;
-import java.util.Set;
+import java.util.*;
+
 import Modelos.*;
 
 public class Oficina {
-    private int unitempo=0;
-    private int turno=0;
-    private HashSet<Androide> androidesCadastrados = new HashSet<>();
+    private int unitempo;
+    private int turno;
+    private HashSet<Androide> androidesCadastrados;
+    private int qntdcriados;
+    private Map<String, Integer> qntdmodelo;
+    private int qntdunitemp;
 
+    public Oficina(){
+        this.unitempo =0;
+        this.turno = 0;
+        this.androidesCadastrados = new HashSet<>();
+        this.qntdcriados = 0;
+        this.qntdmodelo = new HashMap<>();
+        this.qntdmodelo.put("Falcao",0);
+        this.qntdmodelo.put("Holo",0);
+        this.qntdmodelo.put("Nautilus",0);
+        this.qntdmodelo.put("Sentinela",0);
+        this.qntdmodelo.put("Tita",0);
+        this.qntdunitemp = 0;
+
+    }
 
     public void passarTempo(){
-        if(unitempo==5){
-            unitempo=0;
-            turno+=1;
+        if(this.unitempo==5){
+            this.unitempo=0;
+            this.turno+=1;
         }
 
-        unitempo++;
+        this.unitempo++;
     }
 
     public void telaInicial(){
@@ -55,8 +71,116 @@ public class Oficina {
             default -> throw new IllegalArgumentException("Modelo inválido: " + modelo);
         };
 
-        androidesCadastrados.add(androide);
+
+
+        this.androidesCadastrados.add(androide);
+        this.qntdcriados++;
+
+
+
         System.out.println("Seu androide foi cadastrado com sucesso!");
 
+    }
+
+    public void listarAndroides(){
+        System.out.println("Androides cadastrados no sistema:");
+        for (Androide androide : this.androidesCadastrados){
+            androide.exibirInformacoes();
+        }
+
+
+    }
+
+    public void removerAndroide(Androide androide){
+        this.androidesCadastrados.remove(androide);
+    }
+
+    public void contarQntdModelos(){
+        if (!(this.androidesCadastrados.isEmpty())){
+            for (Androide androide : this.androidesCadastrados){
+                if (androide instanceof Falcao){ this.qntdmodelo.put("Falcao", this.qntdmodelo.get("Falcao")+1);}
+                if (androide instanceof Holo){ this.qntdmodelo.put("Holo", this.qntdmodelo.get("Holo")+1);}
+                if (androide instanceof Nautilus){ this.qntdmodelo.put("Nautilus", this.qntdmodelo.get("Nautilus")+1);}
+                if (androide instanceof Sentinela){ this.qntdmodelo.put("Sentinela", this.qntdmodelo.get("Sentinela")+1);}
+                if (androide instanceof Tita){ this.qntdmodelo.put("Tita", this.qntdmodelo.get("Tita")+1);}
+            }
+        }
+    }
+
+    public void maiorNivel(){
+        int m = 0;
+        Androide maior = null;
+
+        for (Androide androide : this.androidesCadastrados){
+            if (androide.getNivel() >= m){
+                m = androide.getNivel();
+                maior = androide;
+            }
+        }
+
+        if (maior == null){
+            System.out.println("Nenhum androide cadastrado.");
+            return;
+        }
+
+        System.out.println("Maior nível: " + maior.getNome() + " (nível " + m + ")");
+    }
+
+    public void menorNivel(){
+        int m = 0;
+        Androide menor = null;
+
+        for (Androide androide : this.androidesCadastrados){
+            if (androide.getNivel() <= m){
+                m = androide.getNivel();
+                menor = androide;
+            }
+        }
+
+        if (menor == null){
+            System.out.println("Nenhum androide cadastrado.");
+            return;
+        }
+
+        System.out.println("Menor nível: " + menor.getNome() + " (nível " + m + ")");
+    }
+
+    public void estatisticasDaOficina(){
+        int ativos=0;
+        int inativos=0;
+
+        System.out.println("----------->Exibindo estatisticas<---------");
+        System.out.println("Quantidade de Androides por modelo:");
+
+        contarQntdModelos();
+        for (Map.Entry<String, Integer> item : this.qntdmodelo.entrySet()) {
+            System.out.println(" ╚" + item.getKey() + ": " + item.getValue() + " unidades");
+        }
+
+        System.out.println("-----------------");
+
+        menorNivel();
+        maiorNivel();
+
+        System.out.println("-----------------");
+
+        for (Androide androide : this.androidesCadastrados){
+            if(androide.verificaAtivo()){
+                ativos++;
+            }
+            else if (!(androide.verificaAtivo())) inativos++;
+        }
+
+
+        System.out.println("Quantidade de Androides Ativos: " + ativos
+                          + "\nQuantidade de Androides Inativos: " + inativos);
+
+        System.out.println("-----------------");
+
+        System.out.println("Turno atual: " + this.turno
+                          + "\nQuantidade de unidade de tempo gastas: " + this.qntdunitemp);
+
+
+        System.out.println("--------------------------------------");
     }
 }

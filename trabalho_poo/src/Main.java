@@ -5,5 +5,7 @@ public class Main {
         Oficina oficina = new Oficina();
 
         oficina.telaInicial();
+        oficina.cadastrarAndroide();
+        oficina.estatisticasDaOficina();
     }
 }
