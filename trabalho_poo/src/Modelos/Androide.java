@@ -1,4 +1,7 @@
+package Modelos;
+
 import Enums.*;
+
 
 public abstract class Androide {
     private String nome;
@@ -11,9 +14,10 @@ public abstract class Androide {
     private int nivel;
     private Boolean ativo=false;
 
+
     private Boolean podeRecarregar=true;
     private Boolean podeDisputar=true;
-
+    private Boolean jaDisputou=false;
 
     public Androide(String nome, int experiencia, int bateria,int lubrificacao, int estabilidade, int nivel){
         this.nome = nome;
@@ -23,6 +27,10 @@ public abstract class Androide {
         this.integridade=(bateria+lubrificacao+estabilidade)/3;
         this.nivel = nivel;
         this.ativo= verificaAtivo();
+    }
+
+    public String getNome() {
+        return nome;
     }
 
     public void exibirInformacoes(){
@@ -46,6 +54,25 @@ public abstract class Androide {
 
         );
     }
+
+    public void addExp(int qntd){
+        this.experiencia += qntd;
+
+        if (this.nivel == 99){
+            if (this.experiencia >99){
+                this.experiencia = 99;
+            }
+        }
+        if (this.experiencia >=100){
+            this.nivel += 1;
+            this.experiencia = this.experiencia - 100;
+        }if (this.nivel%15==0){
+            this.jaDisputou=false;
+        }
+    }
+
+    public void atualizarFirmware(){}
+
     public void atualizaIntegridade(){
         if (this.bateria == 0){
             this.integridade = 0;
@@ -71,7 +98,7 @@ public abstract class Androide {
 
     public void recarregar(){}
 
-    public verificaRecarregar(){
+    public void verificaRecarregar(){
         if(verificaAtivo()){
             if (!this.podeRecarregar){
                 System.out.println("Recarga recente! Realize outra ação antes de recarregar!");
@@ -98,7 +125,7 @@ public abstract class Androide {
             }else if (lubrificacao <20) {
                 System.out.println("Lubrificação insuficiente para realizar essa ação!");
             }else{
-                int modificador = ModificadorNivel.getModificador(this.nivel);
+                int modificador = ModificadorNivel.getModificador(this.nivel).getValor();
                 treinarNoCircuito(modificador);
                 this.podeRecarregar = true;
             }
@@ -118,7 +145,7 @@ public abstract class Androide {
             }else if (this.lubrificacao < 15){
                 System.out.println("Lubrificação insuficiente para realizar essa ação!");
             }else {
-                int modificador = ModificadorNivel.getModificador(this.nivel);
+                int modificador = ModificadorNivel.getModificador(this.nivel).getValor();
                 mapearSetor(modificador);
                 this.podeRecarregar = true;
             }
@@ -137,7 +164,7 @@ public abstract class Androide {
             }else if (this.lubrificacao < 50){
                 System.out.println("Lubrificação insuficiente para realizar essa ação!");
             }else {
-                int modificador = ModificadorNivel.getModificador(this.nivel);
+                int modificador = ModificadorNivel.getModificador(this.nivel).getValor();
                 executarDiagnostico(modificador);
                 this.podeRecarregar = true;
             }
@@ -146,14 +173,16 @@ public abstract class Androide {
     }
 
     public void atualizaPodeDisputar(){
-        if (this.nivel > 0 && (this.nivel%15)==0){
-
+        if (this.nivel > 0 && (this.nivel%15)==0 && jaDisputou == true){
+            this.podeDisputar=false;
         }
     }
 
     public void disputarCompRobotica(int modificador){}
 
     public void verDisputaRob(){
+        atualizaPodeDisputar();
+
         if (verificaAtivo()){
             if(!this.podeDisputar){
                 System.out.println("Você ja disputou nessa categoria!");
@@ -164,15 +193,27 @@ public abstract class Androide {
             }else if(this.lubrificacao <50){
                 System.out.println("Bateria insuficiente para realizar esta ação!");
             }else if(this.nivel > 0 && (this.nivel%15)==0){
-                int modificador = ModificadorNivel.getModificador(this.nivel);
+                int modificador = ModificadorNivel.getModificador(this.nivel).getValor();
                 disputarCompRobotica(modificador);
+                this.jaDisputou=true;
             }
         }
     }
 
-    public void atualizarFirmware(){}
+    public void lubrificar(){}
 
+    public void verLubrificar(){
+        if(verificaAtivo()){
+            if(this.lubrificacao>90){
+                System.out.println("Lubrificação acima de 90%!");
 
+            }else{
+                lubrificar();
+            }
+        }
+    }
+
+    public void danificarAndroide(){}
 
 
 

@@ -9,6 +9,10 @@ public enum ModificadorNivel {
         this.modificador = modificador;
     }
 
+    public int getValor() {
+        return modificador;
+    }
+
     public static ModificadorNivel getModificador(int atributo) {
         if (atributo <= 9) {
             return N09;

@@ -1,9 +1,10 @@
 package EntradaSaidaCSV; 
 
-import excecoes;
+import excecoes.*;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -89,7 +90,7 @@ public class LeitorCSV{
 		//confere se a linha não tem algo faltando
 		if (colunas.length != TAMANHO_CABECALHO){
 			throw new ArquivoException(this.CAMINHO_ARQUIVO, 
-									   "Linha: " + numLinha + "ignorada - Quantidade de colunas inválidas")
+									   "Linha: " + numLinha + "ignorada - Quantidade de colunas inválidas");
 		}
 		
 		//confere se o modelo ou insumo é válido
