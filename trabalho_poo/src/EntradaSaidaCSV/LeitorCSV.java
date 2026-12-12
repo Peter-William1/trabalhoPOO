@@ -1,12 +1,14 @@
-package EntradaSaidaCSV; 
+package EntradaSaidaCSV;
 
 import excecoes.*;
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
+import java.nio.charset.MalformedInputException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-
 /**
  * Responsável por ler, padronizar e validar linhas de arquivos CSV contendo
  * registros de modelos ou insumos. Ignora linhas em branco ou com erros de
@@ -75,13 +77,13 @@ public class LeitorCSV{
 		}
 		catch (MalformedInputException e){
 			System.err.println(new ArquivoException(CAMINHO_ARQUIVO,
-                                                    "Codificação inválida - O arquivo deve estar em UTF-8",
-                                                    e.getMessage()));
-        }
+					"Codificação inválida - O arquivo deve estar em UTF-8",
+					e));
+		}
 		catch (IOException e){
-            System.err.println(new ArquivoException(CAMINHO_ARQUIVO,
-                                                    "Não foi possível ler o arquivo",
-                                                    e.getMessage()));
+			System.err.println(new ArquivoException(CAMINHO_ARQUIVO,
+					"Não foi possível ler o arquivo",
+					e));
 		}
 		return registrosValidos;
 	}
@@ -118,9 +120,9 @@ public class LeitorCSV{
 				}
 
 			}catch (NumberFormatException e) {
-				throw new ArquivoException(this.CAMINHO_ARQUIVO, 
-						                   "Linha: " + numLinha + " ignorada - formato do valor inválido",
-						                   e.getMessage());
+				throw new ArquivoException(this.CAMINHO_ARQUIVO,
+						"Linha: " + numLinha + " ignorada - formato do valor inválido",
+						e);
 			}
 		}
 	}

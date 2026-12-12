@@ -19,11 +19,13 @@ public abstract class Androide {
     private Boolean podeDisputar=true;
     private Boolean jaDisputou=false;
 
-    public Androide(String nome, int experiencia, int bateria,int lubrificacao, int estabilidade, int nivel){
+    public Androide(String nome, int idade, int experiencia, int bateria,int lubrificacao, int estabilidade, int nivel){
         this.nome = nome;
+        this.idade = idade;
         this.experiencia=experiencia;
         this.bateria=bateria;
         this.lubrificacao=lubrificacao;
+        this.estabilidade = estabilidade;
         this.integridade=(bateria+lubrificacao+estabilidade)/3;
         this.nivel = nivel;
         this.ativo= verificaAtivo();

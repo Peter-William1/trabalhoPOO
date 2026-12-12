@@ -3,8 +3,8 @@ package Modelos;
 import HabilidadesEspeciais.*;
 
 public class FalcaoOrbital extends Falcao implements Autodidata{
-    public FalcaoOrbital(String nome, int experiencia, int bateria, int lubrificacao, int estabilidade, int nivel) {
-        super(nome, experiencia, bateria, lubrificacao, estabilidade, nivel);
+    public FalcaoOrbital(String nome,int idade, int experiencia, int bateria, int lubrificacao, int estabilidade, int nivel) {
+        super(nome,idade, experiencia, bateria,lubrificacao,estabilidade, nivel);
     }
 
     @Override
