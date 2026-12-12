@@ -2,10 +2,9 @@ package oficina;
 
 import Modelos.Falcao;
 import excecoes.AndroideInvalidoException;
-
 import java.util.*;
-
 import Modelos.*;
+
 
 public class Oficina {
     private int unitempo;
@@ -14,6 +13,7 @@ public class Oficina {
     private int qntdcriados;
     private Map<String, Integer> qntdmodelo;
     private int qntdunitemp;
+    private Androide androideSelecionado;
 
     public Oficina(){
         this.unitempo =0;
@@ -27,6 +27,7 @@ public class Oficina {
         this.qntdmodelo.put("Sentinela",0);
         this.qntdmodelo.put("Tita",0);
         this.qntdunitemp = 0;
+        this.androideSelecionado = null;
 
     }
 
@@ -39,12 +40,20 @@ public class Oficina {
         this.unitempo++;
     }
 
-    public void telaInicial(){
+    public static void limparTela() {
+        System.out.println("\n".repeat(50));
+    }
+
+    public void telaAndroide(){
         System.out.println(">_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_<" +
-                           "|  1.Cadastrar Androide                  2.Listar Androides Cadastrados  |"+
-                           "|  3.Remover Androide                    4.Estatisticas                  |"+
-                           "|  5.Exportar e importas arquivos CSV    6.Encerrar Sistema              |"+
-                           ">_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_<");
+                "|  1.Treinar no Circuito                 2.Mapear Setor |"+
+                "|  3.Executar Diagnóstico                    4.Lubrificar                  |"+
+                "|  6.Encerrar Sistema              |"+
+                ">_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_<");
+    }
+
+    public void selecaoInicio(){
+
     }
 
     public void cadastrarAndroide(){
@@ -182,5 +191,99 @@ public class Oficina {
 
 
         System.out.println("--------------------------------------");
+    }
+
+    public void telaInicial(){
+        Scanner leitor = new Scanner(System.in);
+        String opcao;
+
+
+        limparTela();
+        System.out.println(Telas.INICIAL);
+        opcao = leitor.nextLine();
+
+        switch (opcao){
+            case "1":
+                telaSistema();
+                break;
+            case "2":
+                telaAndroide();
+                break;
+            case "0":
+                break;
+            default:
+                System.out.println("Opção invalida!");
+                telaInicial();
+        }
+    }
+
+    public void telaSistema(String tela){
+        Scanner leitor = new Scanner(System.in);
+        String opcao;
+
+        limparTela();
+        System.out.println(tela);
+        opcao = leitor.nextLine();
+
+        switch (opcao){
+            case "1":
+                cadastrarAndroide();
+                break;
+            case "2":
+                listarAndroides();
+                break;
+            case "3":
+                estatisticasDaOficina();
+                break;
+            case "4":
+                System.out.println(" ");
+                break;
+            case "5":
+                break;
+            case "0":
+                telaInicial();
+                break;
+            default:
+                telaSistema(tela);
+
+
+        }
+
+        telaSistema();
+    }
+
+    public void telaSistema(){
+        Scanner leitor = new Scanner(System.in);
+        String opcao;
+
+        limparTela();
+        System.out.println(Telas.SISTEMA);
+        opcao = leitor.nextLine();
+
+        switch (opcao){
+            case "1":
+                cadastrarAndroide();
+                break;
+            case "2":
+                listarAndroides();
+                break;
+            case "3":
+                estatisticasDaOficina();
+                break;
+            case "4":
+                System.out.println(" ");
+                break;
+            case "5":
+                break;
+            case "0":
+                telaInicial();
+                break;
+            default:
+                telaSistema(Telas.SISTEMAER0);
+
+
+        }
+
+        telaSistema();
     }
 }
