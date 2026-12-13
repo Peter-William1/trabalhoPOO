@@ -26,7 +26,7 @@ public abstract class Androide {
         this.bateria=bateria;
         this.lubrificacao=lubrificacao;
         this.estabilidade = estabilidade;
-        this.integridade=(bateria+lubrificacao+estabilidade)/3;
+        atualizaIntegridade();
         this.nivel = nivel;
         this.ativo= verificaAtivo();
     }
@@ -61,23 +61,27 @@ public abstract class Androide {
         );
     }
 
-    public void addExp(int qntd){
+    protected void addExp(int qntd){
+        if (qntd <= 0) {
+            return;
+        }
         this.experiencia += qntd;
 
-        if (this.nivel == 99){
-            if (this.experiencia >99){
-                this.experiencia = 99;
+        while (this.experiencia >= 100 && this.nivel < 99) {
+            this.nivel += 1;
+            this.experiencia -= 100;
+            atualizarFirmware();
+            if (this.nivel % 15 == 0) {
+                this.jaDisputou = false;
+                this.podeDisputar = true;
             }
         }
-        if (this.experiencia >=100){
-            this.nivel += 1;
-            this.experiencia = this.experiencia - 100;
-        }if (this.nivel%15==0){
-            this.jaDisputou=false;
+        if (this.nivel == 99 && this.experiencia > 99) {
+            this.experiencia = 99;
         }
     }
 
-    public void atualizarFirmware(){}
+    protected void atualizarFirmware(){}
 
     public void atualizaIntegridade(){
         if (this.bateria == 0){
@@ -99,32 +103,33 @@ public abstract class Androide {
             this.ativo = false;
             return false;
         }
+        this.ativo = true;
         return true;
     }
 
-    public void recarregar(){}
+    protected void recarregar(){}
 
     public void verificaRecarregar(){
         if(verificaAtivo()){
             if (!this.podeRecarregar){
                 System.out.println("Recarga recente! Realize outra ação antes de recarregar!");
-            }
-            if(this.bateria >=90){
+            }else if(this.bateria >=90){
                 System.out.println("Bateria com carga acima de 90%!");
             }else {
                 recarregar();
+                this.podeRecarregar = false;
             }
-
-            this.podeRecarregar = false;
+        }else{
+            System.out.println("Androide Desativado!");
         }
     }
 
 
-    public void treinarNoCircuito(int modificador){}
+    protected void treinarNoCircuito(int modificador){}
 
     public void verificaTreinar(){
         if (verificaAtivo()){
-            if (this.integridade < 40 ){
+            if (this.integridade <= 40 ){
                 System.out.println("Integridade insuficiente para realizar essa ação!");
             }else if (this.bateria < 20 ){
                 System.out.println("Bateria insuficiente para realizar essa ação!");
@@ -135,12 +140,13 @@ public abstract class Androide {
                 treinarNoCircuito(modificador);
                 this.podeRecarregar = true;
             }
+        }else{
+            System.out.println("Androide Desativado!");
         }
-        System.out.println("Androide Desativado!");
     }
 
 
-    public void mapearSetor(int modificador){}
+    protected void mapearSetor(int modificador){}
 
     public void verificaMapear(){
         if (verificaAtivo()){
@@ -155,11 +161,12 @@ public abstract class Androide {
                 mapearSetor(modificador);
                 this.podeRecarregar = true;
             }
-
+        }else{
+            System.out.println("Androide Desativado!");
         }
     }
 
-    public void executarDiagnostico(int modificador){}
+    protected void executarDiagnostico(int modificador){}
 
     public void verificaDiagnostico(){
         if (verificaAtivo()){
@@ -174,7 +181,8 @@ public abstract class Androide {
                 executarDiagnostico(modificador);
                 this.podeRecarregar = true;
             }
-
+        }else{
+            System.out.println("Androide Desativado!");
         }
     }
 
@@ -184,7 +192,7 @@ public abstract class Androide {
         }
     }
 
-    public void disputarCompRobotica(int modificador){}
+    protected void disputarCompRobotica(int modificador){}
 
     public void verDisputaRob(){
         atualizaPodeDisputar();
@@ -197,31 +205,69 @@ public abstract class Androide {
             }else if(this.bateria <50){
                 System.out.println("Bateria insuficiente para realizar esta ação!");
             }else if(this.lubrificacao <50){
-                System.out.println("Bateria insuficiente para realizar esta ação!");
+                System.out.println("Lubrificação insuficiente para realizar esta ação!");
             }else if(this.nivel > 0 && (this.nivel%15)==0){
                 int modificador = ModificadorNivel.getModificador(this.nivel).getValor();
                 disputarCompRobotica(modificador);
                 this.jaDisputou=true;
+                this.podeRecarregar = true;
+            }else{
+                System.out.println("Nível precisa ser múltiplo de 15 e maior que zero para disputar!");
             }
+        }else{
+            System.out.println("Androide Desativado!");
         }
     }
 
-    public void lubrificar(){}
+    protected void lubrificar(){}
 
     public void verLubrificar(){
         if(verificaAtivo()){
-            if(this.lubrificacao>90){
+            if(this.lubrificacao >= 90){
                 System.out.println("Lubrificação acima de 90%!");
 
             }else{
                 lubrificar();
+                this.podeRecarregar = true;
             }
+        }else{
+            System.out.println("Androide Desativado!");
         }
     }
 
     public void danificarAndroide(){}
 
+    public String getCodigoModelo() {
+        return getClass().getSimpleName().toUpperCase();
+    }
 
+    protected void alterarBateria(int delta) {
+        this.bateria = limitar(this.bateria + delta);
+        recalcularEstado();
+    }
+
+    protected void alterarLubrificacao(int delta) {
+        this.lubrificacao = limitar(this.lubrificacao + delta);
+        recalcularEstado();
+    }
+
+    protected void alterarEstabilidade(int delta) {
+        this.estabilidade = limitar(this.estabilidade + delta);
+        recalcularEstado();
+    }
+
+    protected void registrarAtividade() {
+        this.podeRecarregar = true;
+    }
+
+    private int limitar(int valor) {
+        return Math.max(0, Math.min(99, valor));
+    }
+
+    private void recalcularEstado() {
+        atualizaIntegridade();
+        this.ativo = verificaAtivo();
+    }
 
 
 
