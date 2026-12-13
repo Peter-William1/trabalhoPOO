@@ -90,8 +90,11 @@ public class Telas {
 
     public static String ConstruirTelaAndroide (String nome){
             String tela;
-
+			
             tela = String.format( """
+            
+            
+            
             _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
                             ANDROIDE SELECIONADO: %s                
             |                                                      |
@@ -112,7 +115,33 @@ public class Telas {
 
             return tela;
     }
+	
+	public static String ConstruirTelaAndroide (String nome, String codigoModelo){
+        String tela;
 
+        tela = String.format( construirTipoAndroid(codigoModelo) + """
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+                            ANDROIDE SELECIONADO: %s                     
+            |                                                      |
+            |                                                      | 
+            | Voce selecionou uma opçao invalida!                  |
+            | Selecione novamente:                                 |
+            |                                                      |
+            | 1.Treinar no Circuito         2.Mapear Setor         |
+            | 3.Executar Diagnóstico        4.Lubrificar           |
+            | 5.Deletar Androide            6.Voltar a tela Inicial| 
+            | 7.Exibir Informações          8.Exibir Estado Atual  |
+            | 9.Recarregar                 10.Disputar Competição   |
+            | 11.Usar Habilidade Especial  12.Trocar Androide       |
+            | 0.Encerrar Sistema                                   |
+            |                                                      |
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+            
+            """,nome);
+
+        return tela;
+    }
+    
     public static String ConstruirTelaAndroideEr0 (String nome){
         String tela;
 
@@ -138,4 +167,116 @@ public class Telas {
 
         return tela;
     }
+    
+    public static String ConstruirTelaAndroideEr0 (String nome, String codigoModelo){
+        String tela;
+
+        tela = String.format( construirTipoAndroid(codigoModelo) + """
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+                            ANDROIDE SELECIONADO: %s                     
+            |                                                      |
+            |                                                      | 
+            | Voce selecionou uma opçao invalida!                  |
+            | Selecione novamente:                                 |
+            |                                                      |
+            | 1.Treinar no Circuito         2.Mapear Setor         |
+            | 3.Executar Diagnóstico        4.Lubrificar           |
+            | 5.Deletar Androide            6.Voltar a tela Inicial| 
+            | 7.Exibir Informações          8.Exibir Estado Atual  |
+            | 9.Recarregar                 10.Disputar Competição   |
+            | 11.Usar Habilidade Especial  12.Trocar Androide       |
+            | 0.Encerrar Sistema                                   |
+            |                                                      |
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+            
+            """,nome);
+
+        return tela;
+    }
+    
+    
+    public static String construirTipoAndroid(String codigoModelo) {
+		if (codigoModelo == null) {
+			return "";
+		}
+
+		return switch (codigoModelo) {
+			case "FALCAO" -> """
+                --------------------------------------------------------
+                                       _.---._                          
+                                    .-'  (O)  '-.                       
+                              _..--'   _.-'-._   '--.._                 
+                          _.-'  _..--'' [===] ''--.._  '-._             
+                       .-'  _.-'   ___ /|   |\\ ___   '-._  '-.          
+                      /  .-'   _.-'   | |===| |   '-._   '-.  \\         
+                     /.-'   .-'       |_|===|_|       '-.   '-.\\        
+                    /'    .'          / /   \\ \\          '.    '\\       
+                                     / /     \\ \\                        
+                                    ^ ^       ^ ^                       
+                """;
+			case "FALCAO_ORBITAL" -> """
+                --------------------------------------------------------
+                                      .=.                               
+                                 .---( o )---.                          
+                           [===]|   .-' '-.   |[===]                    
+                           [===]|  (  (+)  )  |[===]                    
+                                 '-. '-.-' .-'                          
+                                   /|  |  |\\                            
+                                  '  / | \\  '                           
+                                    *  *  *                             
+                """;
+			case "HOLO" -> """
+                --------------------------------------------------------
+                                      .-------.                         
+                                    _/ [=====] \\_                       
+                                 .-' \\  '---'  / '-.                    
+                                /  .-'|  |#|  |'-.  \\                   
+                               |  /   | /|#|\\ |   \\  |                  
+                               | |    |/ |#| \\|    | |                  
+                               (O)    '  | |  '    (O)                  
+                                        /   \\                           
+                                       [__] [__]                        
+                """;
+			case "NAUTILUS" -> """
+                --------------------------------------------------------
+                                         _||_                           
+                                        |____|                          
+                                     .---'  '---.                       
+                                   .'  () () ()  '.                     
+                                 .'________________'.                   
+                                /                    \\                  
+                               |   (O)    (O)    (O)  |                 
+                                \\____________________/                  
+                                  '-.____________.-'                    
+                                      |________|                        
+                """;
+			case "SENTINELA" -> """
+                --------------------------------------------------------
+                                         .|.                            
+                                      .-'---'-.                         
+                      .-------.     .'  _[O]_  '.     .-------.         
+                     [|=======|]===(   / === \\   )===[|=======|]        
+                     [|=======|]===(  | ((+)) |  )===[|=======|]        
+                      '-------'     '. \\ === / .'     '-------'         
+                                      '-.___.-'                         
+                                      /|  |  |\\                         
+                                     '  / | \\  '                        
+                                       *  *  *                          
+                """;
+			case "TITA" -> """
+                --------------------------------------------------------
+                                   .-------------.                      
+                                .-'|   [=====]   |'-.                   
+                              .'   |  |  (O)  |  |   '.                 
+                             /  _  |  '-------'  |  _  \\                
+                            |  | | |  /=======\\  | | |  |               
+                            |  |_| | |  ((#))  | | |_|  |               
+                             \\___/ |  \\=======/  | \\___/                
+                                   |___|  |  |___|                      
+                                   |   |  |  |   |                      
+                                  [=====]   [=====]                     
+                """;
+			default -> "";
+		};
+	}
 }

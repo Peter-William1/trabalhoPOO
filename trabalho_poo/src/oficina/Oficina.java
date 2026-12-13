@@ -572,7 +572,8 @@ public class Oficina {
             case "1":
                 cadastrarAndroide();
                 esperarEnter(leitor);
-                telaAndroide(Telas.ConstruirTelaAndroide(this.androideSelecionado.getNome()));
+                String nome = this.androideSelecionado.getNome();
+                telaAndroide(Telas.ConstruirTelaAndroide(nome));
                 break;
             case "2":
                 telaInicial();
@@ -598,11 +599,12 @@ public class Oficina {
         }
 
         String nome = this.androideSelecionado.getNome();
+        String codigoModelo = this.androideSelecionado.getCodigoModelo();
 
         if (texto == null){
-            System.out.println(Telas.ConstruirTelaAndroideEr0(nome));
+            System.out.println(Telas.ConstruirTelaAndroideEr0(nome, codigoModelo));
         }else{
-            System.out.println(Telas.ConstruirTelaAndroide(nome));
+            System.out.println(Telas.ConstruirTelaAndroide(nome, codigoModelo));
         }
 
         opcao = leitor.nextLine();
