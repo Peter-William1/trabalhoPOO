@@ -36,8 +36,9 @@ public class Telas {
             | Selecione uma opção abaixo:                                        |
             |                                                                    |
             | 1.Cadastrar Androide          2.Listar Androides                   |
-            | 3.Estatisticas                4.Exportar e importar arquivos CSV   |    
-            | 5.Encerrar Sistema            0.Voltar a tela Inicial              |          
+            | 3.Estatisticas                4.Exportar e importar arquivos CSV   |
+            | 5.Repor Almoxarifado          6.Voltar a tela Inicial              |
+            | 0.Encerrar Sistema                                                 |
             |                                                                    |
             _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
             
@@ -50,8 +51,9 @@ public class Telas {
             | Voce selecionou uma opçao invalida! Selecione novamente:           |
             |                                                                    |
             | 1.Cadastrar Androide          2.Listar Androides                   |
-            | 3.Estatisticas                4.Exportar e importar arquivos CSV   |    
-            | 0.Encerrar Sistema            6.Voltar a tela Inicial              |          
+            | 3.Estatisticas                4.Exportar e importar arquivos CSV   |
+            | 5.Repor Almoxarifado          6.Voltar a tela Inicial              |
+            | 0.Encerrar Sistema                                                 |
             |                                                                    |
             _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
             

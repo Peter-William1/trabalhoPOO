@@ -1,10 +1,12 @@
 package oficina;
 
-import Modelos.Falcao;
 import excecoes.AndroideInvalidoException;
 import java.util.*;
 import Modelos.*;
 import EntradaSaidaCSV.LeitorCSV;
+import Almoxarifado.Almoxarifado;
+import Almoxarifado.Insumos;
+import excecoes.AlmoxarifadoException;
 
 
 public class Oficina {
@@ -15,6 +17,7 @@ public class Oficina {
     private Map<String, Integer> qntdmodelo;
     private int qntdunitemp;
     private Androide androideSelecionado;
+    private Almoxarifado almoxarifado;
 
     public Oficina(){
         this.unitempo =0;
@@ -23,13 +26,34 @@ public class Oficina {
         this.qntdcriados = 0;
         this.qntdmodelo = new HashMap<>();
         this.qntdmodelo.put("Falcao",0);
+        this.qntdmodelo.put("Falcao Orbital",0);
         this.qntdmodelo.put("Holo",0);
         this.qntdmodelo.put("Nautilus",0);
         this.qntdmodelo.put("Sentinela",0);
         this.qntdmodelo.put("Tita",0);
         this.qntdunitemp = 0;
         this.androideSelecionado = null;
+        this.almoxarifado = new Almoxarifado();
+        carregarEstoqueCSV("dados/estoque.csv");
+    }
 
+    public void carregarEstoqueCSV(String caminhoCSV) {
+        List<String[]> linhas = LeitorCSV.lerArquivo(caminhoCSV);
+        for (String[] linha : linhas) {
+            try {
+                Insumos insumo = Insumos.fromCodigo(linha[0]);
+                int quantidade = Integer.parseInt(linha[1]);
+                this.almoxarifado.definirQuantidade(insumo, quantidade);
+            } catch (AlmoxarifadoException | NumberFormatException e) {
+                System.out.println("Erro ao carregar insumo: " + e.getMessage());
+            }
+        }
+    }
+
+    public void reporAlmoxarifado() {
+        this.almoxarifado.repor();
+        System.out.println("Almoxarifado reposto com sucesso!");
+        System.out.println(this.almoxarifado.gerarResumoEstoque());
     }
 
     public static void esperarEnter(Scanner sc) {
@@ -38,13 +62,19 @@ public class Oficina {
     }
 
     public void passarTempo(){
+        this.unitempo++;
+        this.qntdunitemp++;
+
         if(this.unitempo==5){
             this.unitempo=0;
             System.out.println("_-_-_-_-_-_-_-_-_-_-_-_UM TURNO SE PASSSOU!_-_-_-_-_-_-_-_-_-_-_-_");
             this.turno+=1;
+            for (Androide androide : this.androidesCadastrados) {
+                if (androide.verificaAtivo()) {
+                    androide.danificarAndroide();
+                }
+            }
         }
-
-        this.unitempo++;
     }
 
     public static void limparTela() {
@@ -119,7 +149,7 @@ public class Oficina {
 
 
         System.out.println("Qual o modelo do Androide?");
-        System.out.println("1.Falcão 2.Holo 3.Sentinela 4.Nautilus 5.Titã");
+        System.out.println("1.Falcão 2.Holo 3.Sentinela 4.Nautilus 5.Titã 6.Falcão Orbital");
         String modelo = leitor.nextLine();
 
         Androide androide = switch (modelo) {
@@ -128,6 +158,7 @@ public class Oficina {
             case "3" -> new Sentinela(nome, idade,0,80,80,80,0);
             case "4" -> new Nautilus(nome, idade,0,80,80,80,0);
             case "5" -> new Tita(nome, idade,0,80,80,80,0);
+            case "6" -> new FalcaoOrbital(nome, idade,0,80,80,80,0);
             default -> throw new IllegalArgumentException("Modelo inválido: " + modelo);
         };
 
@@ -162,13 +193,17 @@ public class Oficina {
     }
 
     public void contarQntdModelos(){
+        for (String chave : this.qntdmodelo.keySet()) {
+            this.qntdmodelo.put(chave, 0);
+        }
         if (!(this.androidesCadastrados.isEmpty())){
             for (Androide androide : this.androidesCadastrados){
-                if (androide instanceof Falcao){ this.qntdmodelo.put("Falcao", this.qntdmodelo.get("Falcao")+1);}
-                if (androide instanceof Holo){ this.qntdmodelo.put("Holo", this.qntdmodelo.get("Holo")+1);}
-                if (androide instanceof Nautilus){ this.qntdmodelo.put("Nautilus", this.qntdmodelo.get("Nautilus")+1);}
-                if (androide instanceof Sentinela){ this.qntdmodelo.put("Sentinela", this.qntdmodelo.get("Sentinela")+1);}
-                if (androide instanceof Tita){ this.qntdmodelo.put("Tita", this.qntdmodelo.get("Tita")+1);}
+                if (androide instanceof FalcaoOrbital){ this.qntdmodelo.put("Falcao Orbital", this.qntdmodelo.get("Falcao Orbital")+1);}
+                else if (androide instanceof Falcao){ this.qntdmodelo.put("Falcao", this.qntdmodelo.get("Falcao")+1);}
+                else if (androide instanceof Holo){ this.qntdmodelo.put("Holo", this.qntdmodelo.get("Holo")+1);}
+                else if (androide instanceof Nautilus){ this.qntdmodelo.put("Nautilus", this.qntdmodelo.get("Nautilus")+1);}
+                else if (androide instanceof Sentinela){ this.qntdmodelo.put("Sentinela", this.qntdmodelo.get("Sentinela")+1);}
+                else if (androide instanceof Tita){ this.qntdmodelo.put("Tita", this.qntdmodelo.get("Tita")+1);}
             }
         }
     }
@@ -193,7 +228,7 @@ public class Oficina {
     }
 
     public void menorNivel(){
-        int m = 0;
+        int m = Integer.MAX_VALUE;
         Androide menor = null;
 
         for (Androide androide : this.androidesCadastrados){
@@ -216,6 +251,8 @@ public class Oficina {
         int inativos=0;
 
         if (this.androidesCadastrados.isEmpty()){
+            System.out.println("Nenhum androide cadastrado.");
+            System.out.println(this.almoxarifado.gerarResumoEstoque());
             return;
         }
 
@@ -251,6 +288,8 @@ public class Oficina {
         System.out.println("Turno atual: " + this.turno
                           + "\nQuantidade de unidade de tempo gastas: " + this.qntdunitemp);
 
+        System.out.println("-----------------");
+        System.out.println(this.almoxarifado.gerarResumoEstoque());
 
         System.out.println("--------------------------------------");
     }
@@ -317,6 +356,7 @@ public class Oficina {
                 System.out.println(" ");
                 break;
             case "5":
+                reporAlmoxarifado();
                 break;
             case "6":
                 telaInicial();
@@ -379,25 +419,38 @@ public class Oficina {
 
         opcao = leitor.nextLine();
 
-
-        int nivel = this.androideSelecionado.getNivel();
-
         switch (opcao){
             case "1":
-               this.androideSelecionado.treinarNoCircuito(nivel);
+               this.androideSelecionado.verificaTreinar();
                passarTempo();
                 break;
             case "2":
-                this.androideSelecionado.mapearSetor(nivel);
+                this.androideSelecionado.verificaMapear();
                 passarTempo();
                 break;
             case "3":
-                this.androideSelecionado.executarDiagnostico(nivel);
+                this.androideSelecionado.verificaDiagnostico();
                 passarTempo();
                 break;
             case "4":
-                this.androideSelecionado.lubrificar();
-                passarTempo();
+                Insumos[] lista = Insumos.values();
+                System.out.println("Escolha o insumo:");
+                for (int i = 0; i < lista.length; i++) {
+                    System.out.println((i + 1) + ". " + lista[i].getDescricao()
+                            + " (estoque: " + this.almoxarifado.getEstoque().get(lista[i]) + ")");
+                }
+                try {
+                    int escolha = Integer.parseInt(leitor.nextLine()) - 1;
+                    if (escolha >= 0 && escolha < lista.length) {
+                        if (this.androideSelecionado.verLubrificar(lista[escolha], this.almoxarifado)) {
+                            passarTempo();
+                        }
+                    } else {
+                        System.out.println("Opção de insumo inválida!");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Digite um número válido!");
+                }
                 break;
             case "5":
                 removerAndroide(this.androideSelecionado);
@@ -415,7 +468,7 @@ public class Oficina {
                 this.androideSelecionado.exibirEstadoAtual();
                 break;
             case "9":
-                this.androideSelecionado.recarregar();
+                this.androideSelecionado.verificaRecarregar();
                 passarTempo();
                 break;
             case "0":

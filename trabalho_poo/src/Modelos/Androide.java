@@ -1,6 +1,9 @@
 package Modelos;
 
+import Almoxarifado.Almoxarifado;
+import Almoxarifado.Insumos;
 import Enums.*;
+import excecoes.AlmoxarifadoException;
 
 
 public abstract class Androide {
@@ -232,6 +235,26 @@ public abstract class Androide {
             }
         }else{
             System.out.println("Androide Desativado!");
+        }
+    }
+
+    public boolean verLubrificar(Insumos insumo, Almoxarifado almoxarifado) {
+        if (!verificaAtivo()) {
+            System.out.println("Androide Desativado!");
+            return false;
+        }
+        if (this.lubrificacao >= 90) {
+            System.out.println("Lubrificação já está em 90 ou mais!");
+            return false;
+        }
+        try {
+            int ganho = almoxarifado.retirarParaModelo(insumo, getCodigoModelo());
+            alterarLubrificacao(ganho);
+            this.podeRecarregar = true;
+            return true;
+        } catch (AlmoxarifadoException e) {
+            System.out.println(e.getMessage());
+            return false;
         }
     }
 
