@@ -16,24 +16,24 @@ O Sistema avança em unidades de tempo, agrupadas em turnos, e os androides ativ
 ### Contagem do tempo
 A classe `oficina.Oficina` é a única responsável pelo relógio da simulação, com três contadores privados:
 
-| Atributo | Significado |
-|---|---|
-| `unitempo` | Unidades decorridas no turno atual (0 a 4) |
-| `turno` | Número de turnos completos |
-| `qntdunitemp` | Total acumulado de unidades de tempo |
+| Atributo      | Significado                                |
+|---------------|--------------------------------------------|
+| `unitempo`    | Unidades decorridas no turno atual (0 a 4) |
+| `turno`       | Número de turnos completos                 |
+| `qntdunitemp` | Total acumulado de unidades de tempo       |
 
 O método `passarTempo()` incrementa `unitempo` e `qntdunitemp`. Quando `unitempo` chega a 5, ele é zerado e `turno` é incrementado.
 
 ### O que consome tempo
 Cada ação abaixo consome 1 unidade, somente quando é realizada:
 
-| Ação | Como o sucesso é verificado |
-|---|---|
+| Ação                         | Como o sucesso é verificado                                                      |
+|------------------------------|----------------------------------------------------------------------------------|
 | Treinar, Mapear, Diagnóstico | `verificaTreinar()`, `verificaMapear()`, `verificaDiagnostico()` retornam `true` |
-| Lubrificar | `verLubrificar(insumo, almoxarifado)` retorna `true` |
-| Recarregar | `verificaRecarregar()` retorna `true` |
-| Disputa | `verDisputaRob()` retorna `true` |
-| Habilidade especial | O método da interface termina sem lançar `AtividadeNaoPermitidaException` |
+| Lubrificar                   | `verLubrificar(insumo, almoxarifado)` retorna `true`                             |
+| Recarregar                   | `verificaRecarregar()` retorna `true`                                            |
+| Disputa                      | `verDisputaRob()` retorna `true`                                                 |
+| Habilidade especial          | O método da interface termina sem lançar `AtividadeNaoPermitidaException`        |
 
 Cadastrar, listar, selecionar, remover, consultar informações, gerar estatísticas, lidar com CSV e repor o almoxarifado não consomem tempo.
 
@@ -67,16 +67,7 @@ Ao fechar um turno, `passarTempo()` percorre `androidesCadastrados` e chama `dan
 - O valor 5 está fixo no código; uma constante `UNIDADES_POR_TURNO` deixaria a regra explícita.
 - `exportarEstatisticasCSV()` grava `unitempo` (0 a 4) em `TURNO_TEMPO_UTILIZADO`, enquanto a tela de estatísticas mostra `qntdunitemp` (total). Se o campo exportado deve ser o total, há um erro.
 - O desgaste altera objetos guardados em um `HashSet`. Se `hashCode()` ou `equals()` usarem atributos que mudam, a remoção e a detecção de duplicados podem falhar (conferir em `Androide`).
-
-### Impacto nos princípios SOLID
-
-| Princípio | Impacto                                                                                                                                                       |
-|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| SRP       | Prejudicado: `Oficina` cuida de menus, cadastro, CSV, estatísticas e tempo                                                                                    |
-| OCP       | Favorecido no desgaste (chamada polimórfica ou herdada); prejudicado em `usarHabilidadeEspecial()`, cuja cadeia de `instanceof` cresce a cada nova habilidade |
-| LSP       | Exige que toda subclasse aceite `danificarAndroide()` sem mudar o contrato esperado                                                                           |
-| ISP       | Favorecido: habilidades separadas em interfaces específicas                                                                                                   |
-| DIP       | Pouco atendido: `Oficina` cria e usa classes concretas diretamente                                                                                            |
+ 
 
 ## Classes e pacotes afetados
 
