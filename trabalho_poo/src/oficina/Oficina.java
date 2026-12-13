@@ -44,17 +44,7 @@ public class Oficina {
         System.out.println("\n".repeat(50));
     }
 
-    public void telaAndroide(){
-        System.out.println(">_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_<" +
-                "|  1.Treinar no Circuito                 2.Mapear Setor |"+
-                "|  3.Executar Diagnóstico                    4.Lubrificar                  |"+
-                "|  6.Encerrar Sistema              |"+
-                ">_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_<");
-    }
 
-    public void selecaoInicio(){
-
-    }
 
     public void cadastrarAndroide(){
         Scanner leitor = new Scanner(System.in);
@@ -80,18 +70,29 @@ public class Oficina {
             default -> throw new IllegalArgumentException("Modelo inválido: " + modelo);
         };
 
-
+        System.out.println("Seu androide foi cadastrado com sucesso!");
+        if (this.androidesCadastrados.isEmpty()){
+            this.androideSelecionado = androide;
+            System.out.println("O androide foi selecioado automaticamente!");
+        }
 
         this.androidesCadastrados.add(androide);
         this.qntdcriados++;
 
 
 
-        System.out.println("Seu androide foi cadastrado com sucesso!");
+
+
+
 
     }
 
     public void listarAndroides(){
+        if (this.androidesCadastrados.isEmpty()){
+            System.out.println("Você ainda não cadastrou nenhum androide!");
+            return;
+        }
+
         System.out.println("Androides cadastrados no sistema:");
         for (Androide androide : this.androidesCadastrados){
             androide.exibirInformacoes();
@@ -158,6 +159,10 @@ public class Oficina {
         int ativos=0;
         int inativos=0;
 
+        if (this.androidesCadastrados.isEmpty()){
+            return;
+        }
+
         System.out.println("----------->Exibindo estatisticas<---------");
         System.out.println("Quantidade de Androides por modelo:");
 
@@ -182,7 +187,8 @@ public class Oficina {
 
 
         System.out.println("Quantidade de Androides Ativos: " + ativos
-                          + "\nQuantidade de Androides Inativos: " + inativos);
+                          + "\nQuantidade de Androides Inativos: " + inativos
+                          + "\nQuantidade de Androides Criados: " + this.qntdcriados);
 
         System.out.println("-----------------");
 
@@ -191,6 +197,11 @@ public class Oficina {
 
 
         System.out.println("--------------------------------------");
+    }
+
+    public static void esperarEnter(Scanner sc) {
+        System.out.println("\nAperte Enter para continuar...");
+        sc.nextLine();
     }
 
     public void telaInicial(){
@@ -204,26 +215,40 @@ public class Oficina {
 
         switch (opcao){
             case "1":
-                telaSistema();
+                telaSistema(Telas.SISTEMA);
                 break;
             case "2":
-                telaAndroide();
+                if (this.androideSelecionado != null) {
+                    telaAndroide(this.androideSelecionado.getNome());
+                } else {
+                    telaAndroideVazio(Telas.ANDROIDEER1);
+                }
                 break;
             case "0":
-                break;
+                System.exit(0);
             default:
                 System.out.println("Opção invalida!");
                 telaInicial();
         }
+
+        telaInicial();
     }
 
-    public void telaSistema(String tela){
+    public void telaSistema(String texto){
         Scanner leitor = new Scanner(System.in);
         String opcao;
 
         limparTela();
-        System.out.println(tela);
+
+        if (texto == null){
+            texto = Telas.SISTEMAER0;
+        }else {
+            texto = Telas.SISTEMA;
+        }
+
+        System.out.println(texto);
         opcao = leitor.nextLine();
+
 
         switch (opcao){
             case "1":
@@ -240,50 +265,99 @@ public class Oficina {
                 break;
             case "5":
                 break;
-            case "0":
+            case "6":
                 telaInicial();
                 break;
+            case "0":
+                System.exit(0);
             default:
-                telaSistema(tela);
+                telaSistema(null);
 
 
         }
 
-        telaSistema();
+        esperarEnter(leitor);
+        telaSistema(texto);
     }
 
-    public void telaSistema(){
+    public void telaAndroideVazio(String texto){
+        System.out.println(texto);
         Scanner leitor = new Scanner(System.in);
         String opcao;
 
-        limparTela();
-        System.out.println(Telas.SISTEMA);
         opcao = leitor.nextLine();
 
         switch (opcao){
             case "1":
                 cadastrarAndroide();
+                esperarEnter(leitor);
+                telaAndroide(Telas.ConstruirTelaAndroide(this.androideSelecionado.getNome()));
                 break;
             case "2":
-                listarAndroides();
-                break;
-            case "3":
-                estatisticasDaOficina();
-                break;
-            case "4":
-                System.out.println(" ");
-                break;
-            case "5":
-                break;
-            case "0":
                 telaInicial();
                 break;
+            case "0":
+                System.exit(0);
             default:
-                telaSistema(Telas.SISTEMAER0);
-
+                telaAndroideVazio(Telas.ANDROIDEER1EX0);
 
         }
+    }
 
-        telaSistema();
+
+    public void telaAndroide(String texto){
+        Scanner leitor = new Scanner(System.in);
+        String opcao;
+
+
+
+        limparTela();
+        if(this.androidesCadastrados.isEmpty()){
+            telaAndroideVazio(Telas.ANDROIDEER1);
+        }
+
+        String nome = this.androideSelecionado.getNome();
+
+        if (texto == null){
+            System.out.println(Telas.ConstruirTelaAndroideEr0(nome));
+        }else{
+            System.out.println(Telas.ConstruirTelaAndroide(nome));
+        }
+
+        opcao = leitor.nextLine();
+
+
+        int nivel = this.androideSelecionado.getNivel();
+
+        switch (opcao){
+            case "1":
+               this.androideSelecionado.treinarNoCircuito(nivel);
+                break;
+            case "2":
+                this.androideSelecionado.mapearSetor(nivel);
+                break;
+            case "3":
+                this.androideSelecionado.executarDiagnostico(nivel);
+                break;
+            case "4":
+                this.androideSelecionado.lubrificar();
+                break;
+            case "5":
+                this.androidesCadastrados.remove(this.androideSelecionado);
+                System.out.println("O androide selecionado foi Excluido! Você vai ser redirecionado para tela principal");
+                esperarEnter(leitor);
+                telaInicial();
+                break;
+            case "6":
+                telaInicial();
+                break;
+            case "0":
+                System.exit(0);
+            default:
+                telaAndroide(null);
+        }
+
+        esperarEnter(leitor);
+        telaAndroide("sem erros");
     }
 }

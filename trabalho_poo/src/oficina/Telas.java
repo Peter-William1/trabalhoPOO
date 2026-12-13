@@ -15,6 +15,19 @@ public class Telas {
             _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
             
             """;
+    public final static String INICIALER0 = """
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
+            |         BEM VINDO A OFICINA!          |
+            |                                       |
+            | Voce selecionou uma opçao invalida!   | 
+            | Selecione novamente:                  |
+            |                                       |
+            | 1.Sistema            2.Seu Androide   |
+            | 0.Encerrar                            |
+            |                                       |
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
+            
+            """;
 
     public final static String SISTEMA = """
             _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
@@ -24,7 +37,7 @@ public class Telas {
             |                                                                    |
             | 1.Cadastrar Androide          2.Listar Androides                   |
             | 3.Estatisticas                4.Exportar e importar arquivos CSV   |    
-            | 5.Encerrar Sistema             0.Voltar a tela Inicial             |          
+            | 5.Encerrar Sistema            0.Voltar a tela Inicial              |          
             |                                                                    |
             _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
             
@@ -38,9 +51,83 @@ public class Telas {
             |                                                                    |
             | 1.Cadastrar Androide          2.Listar Androides                   |
             | 3.Estatisticas                4.Exportar e importar arquivos CSV   |    
-            | 5.Encerrar Sistema             0.Voltar a tela Inicial             |          
+            | 0.Encerrar Sistema            6.Voltar a tela Inicial              |          
             |                                                                    |
             _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
             
             """;
+
+    public final static String ANDROIDEER1 = """
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+            |         NAO EXISTE NENHUM ANDROIDE!          |
+            |                                              |
+            |                                              | 
+            | Selecione uma opção abaixo:                  |
+            |                                              |
+            | 1.Cadastrar          2.Voltar a tela Inicial |
+            | 0.Encerrar Sistema                           |
+            |                                              |
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+            
+            """;
+
+    public final static String ANDROIDEER1EX0 = """
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+            |         NAO EXISTE NENHUM ANDROIDE!          |
+            |                                              |
+            |                                              | 
+            | Voce selecionou uma opçao invalida!          |
+            | Selecione novamente:                         |
+            |                                              |
+            | 1.Cadastrar          2.Voltar a tela Inicial |
+            | 0.Encerrar Sistema                           |
+            |                                              |
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+            
+            """;
+
+    public static String ConstruirTelaAndroide (String nome){
+            String tela;
+
+            tela = String.format( """
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+            |         ANDROIDE SELECIONADO: %s                     |
+            |                                                      |
+            |                                                      | 
+            | Selecione uma opção abaixo:                          |
+            |                                                      |
+            | 1.Treinar no Circuito         2.Mapear Setor         |
+            | 3.Executar Diagnóstico        4.Lubrificar           |
+            | 5.Deletar Androide            6.Voltar a tela Inicial| 
+            | 0.Encerrar Sistema                                   |
+            |                                                      |
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+            
+            """,nome);
+
+            return tela;
+    }
+
+    public static String ConstruirTelaAndroideEr0 (String nome){
+        String tela;
+
+        tela = String.format( """
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+            |         ANDROIDE SELECIONADO: %s                     |
+            |                                                      |
+            |                                                      | 
+            | Voce selecionou uma opçao invalida!                  |
+            | Selecione novamente:                                 |
+            |                                                      |
+            | 1.Treinar no Circuito         2.Mapear Setor         |
+            | 3.Executar Diagnóstico        4.Lubrificar           |
+            | 5.Deletar Androide            6.Voltar a tela Inicial| 
+            | 0.Encerrar Sistema                                   |
+            |                                                      |
+            _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
+            
+            """,nome);
+
+        return tela;
+    }
 }
