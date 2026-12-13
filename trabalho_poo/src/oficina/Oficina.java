@@ -293,6 +293,31 @@ public class Oficina {
 
         System.out.println("--------------------------------------");
     }
+    
+    public void exportarEstatisticasCSV(){
+		Map<String, String> est = new LinkedHashMap<>();
+		est.put("TOTAL_ANDROIDES_CRIADOS", String.valueOf(this.qntdmodelo.entrySet()));
+		
+		est.put("FALCAO",         String.valueOf(totalTreinos));
+		est.put("FALCAO_ORBITAL", String.valueOf(totalTreinos));
+		est.put("HOLO",           String.valueOf(totalTreinos));
+		est.put("NAUTILUS",       String.valueOf(totalTreinos));
+		est.put("SENTINELA",      String.valueOf(totalTreinos));
+		est.put("TITA",           String.valueOf(totalTreinos));
+		
+		est.put("ANDROIDE_MAIOR_NIVEL",     maiorNivel());
+		est.put("ANDROIDE_MENOR_NIVEL",     menorNivel());
+		est.put("ANDROIDES_ATIVOS",         menorNivel());
+		est.put("ANDROIDES_DESATIVADOS",    menorNivel());
+		est.put("TURNO_ATUAL",              menorNivel());
+		est.put("TURNO_TEMPO_UTILIZADO",    menorNivel());
+		est.put("INSUMOS_ALMOXARIFADO",    menorNivel());
+
+		
+        
+// Na Ação 15:
+SaidaArquivosCSV.exportarEstatisticas(stats);
+	}
 
 
 
