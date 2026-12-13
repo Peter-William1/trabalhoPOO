@@ -53,9 +53,9 @@ public abstract class Androide {
     }
 
     public void exibirEstadoAtual(){
-        System.out.println("Integridade" + ComportInt.verificaEstado(this.integridade)
-                        + "\n Bateria" + ComportBat.verificaEstado(this.bateria)
-                        + "\n Lubrificação" + ComportLub.verificaEstado(this.lubrificacao)
+        System.out.println("Integridade: " + ComportInt.verificaEstado(this.integridade)
+                        + "\n Bateria: " + ComportBat.verificaEstado(this.bateria)
+                        + "\n Lubrificação: " + ComportLub.verificaEstado(this.lubrificacao)
                         + "\n Estabilidade:" + ComportEst.verificaEstado(this.estabilidade)
 
         );

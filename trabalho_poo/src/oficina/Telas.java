@@ -91,7 +91,7 @@ public class Telas {
 
             tela = String.format( """
             _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
-            |         ANDROIDE SELECIONADO: %s                     |
+                            ANDROIDE SELECIONADO: %s                
             |                                                      |
             |                                                      | 
             | Selecione uma opção abaixo:                          |
@@ -99,6 +99,8 @@ public class Telas {
             | 1.Treinar no Circuito         2.Mapear Setor         |
             | 3.Executar Diagnóstico        4.Lubrificar           |
             | 5.Deletar Androide            6.Voltar a tela Inicial| 
+            | 7.Exibir Informações          8.Exibir Estado Atual  |
+            | 9.Recarregar                                         |
             | 0.Encerrar Sistema                                   |
             |                                                      |
             _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
@@ -113,7 +115,7 @@ public class Telas {
 
         tela = String.format( """
             _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-
-            |         ANDROIDE SELECIONADO: %s                     |
+                            ANDROIDE SELECIONADO: %s                     
             |                                                      |
             |                                                      | 
             | Voce selecionou uma opçao invalida!                  |
@@ -122,6 +124,8 @@ public class Telas {
             | 1.Treinar no Circuito         2.Mapear Setor         |
             | 3.Executar Diagnóstico        4.Lubrificar           |
             | 5.Deletar Androide            6.Voltar a tela Inicial| 
+            | 7.Exibir Informações          8.Exibir Estado Atual  |
+            | 9.Recarregar                                         |
             | 0.Encerrar Sistema                                   |
             |                                                      |
             _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-

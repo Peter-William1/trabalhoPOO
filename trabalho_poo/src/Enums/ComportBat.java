@@ -1,5 +1,11 @@
 package Enums;
 
+/**
+ * Define o comportamento a ser exibido pelo atributo bateria no Androide
+ *
+ * @author Peter William Borges e Silva
+ */
+
 public enum ComportBat {
     BATBAIXA("Bateria baixa"), CARREGADO("Carregado");
 

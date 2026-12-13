@@ -31,9 +31,15 @@ public class Oficina {
 
     }
 
+    public static void esperarEnter(Scanner sc) {
+        System.out.println("\nAperte Enter para continuar...");
+        sc.nextLine();
+    }
+
     public void passarTempo(){
         if(this.unitempo==5){
             this.unitempo=0;
+            System.out.println("_-_-_-_-_-_-_-_-_-_-_-_UM TURNO SE PASSSOU!_-_-_-_-_-_-_-_-_-_-_-_");
             this.turno+=1;
         }
 
@@ -54,7 +60,6 @@ public class Oficina {
 
         System.out.println("Digite a idade do Androide:");
         int idade = Integer.parseInt(leitor.nextLine());
-
 
 
         System.out.println("Qual o modelo do Androide?");
@@ -79,12 +84,6 @@ public class Oficina {
         this.androidesCadastrados.add(androide);
         this.qntdcriados++;
 
-
-
-
-
-
-
     }
 
     public void listarAndroides(){
@@ -103,6 +102,7 @@ public class Oficina {
 
     public void removerAndroide(Androide androide){
         this.androidesCadastrados.remove(androide);
+
     }
 
     public void contarQntdModelos(){
@@ -199,10 +199,7 @@ public class Oficina {
         System.out.println("--------------------------------------");
     }
 
-    public static void esperarEnter(Scanner sc) {
-        System.out.println("\nAperte Enter para continuar...");
-        sc.nextLine();
-    }
+
 
     public void telaInicial(){
         Scanner leitor = new Scanner(System.in);
@@ -332,24 +329,38 @@ public class Oficina {
         switch (opcao){
             case "1":
                this.androideSelecionado.treinarNoCircuito(nivel);
+               passarTempo();
                 break;
             case "2":
                 this.androideSelecionado.mapearSetor(nivel);
+                passarTempo();
                 break;
             case "3":
                 this.androideSelecionado.executarDiagnostico(nivel);
+                passarTempo();
                 break;
             case "4":
                 this.androideSelecionado.lubrificar();
+                passarTempo();
                 break;
             case "5":
-                this.androidesCadastrados.remove(this.androideSelecionado);
-                System.out.println("O androide selecionado foi Excluido! Você vai ser redirecionado para tela principal");
+                removerAndroide(this.androideSelecionado);
+                System.out.println("O Androide selecionado foi removido! Você será redirecionado para pagina principal");
                 esperarEnter(leitor);
                 telaInicial();
                 break;
             case "6":
                 telaInicial();
+                break;
+            case "7":
+                this.androideSelecionado.exibirInformacoes();
+                break;
+            case "8":
+                this.androideSelecionado.exibirEstadoAtual();
+                break;
+            case "9":
+                this.androideSelecionado.recarregar();
+                passarTempo();
                 break;
             case "0":
                 System.exit(0);
