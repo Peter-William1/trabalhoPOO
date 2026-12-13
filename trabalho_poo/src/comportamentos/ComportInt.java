@@ -1,4 +1,4 @@
-package Enums;
+package comportamentos;
 
 public enum ComportInt {
     OPERACIONAL("Operacional"), ATENCAO("Atenção"), CRITICO("Critico"), DESATIVADO("Desativado");
@@ -14,6 +14,9 @@ public enum ComportInt {
     }
 
     public static ComportInt verificaEstado(int integridade){
+        if (integridade <= 0) {
+            return DESATIVADO;
+        }
         if (integridade > 70) {
             return OPERACIONAL;
         }

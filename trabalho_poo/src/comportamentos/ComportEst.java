@@ -1,4 +1,4 @@
-package Enums;
+package comportamentos;
 
 public enum ComportEst {
     ESTAVEL("Estavel"),INSTAVEL("Instavel");

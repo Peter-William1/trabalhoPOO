@@ -1,4 +1,4 @@
-package EntradaSaidaCSV;
+package entradaesaidacsv;
 
 import excecoes.*;
 import java.io.BufferedReader;

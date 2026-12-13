@@ -1,8 +1,7 @@
-package EntradaSaidaCSV;
+package entradaesaidacsv;
 
 import excecoes.ArquivoException;
-import excecoes.TratadorErros;
-import oficina.Android;
+import modelos.Androide;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -16,18 +15,18 @@ import java.util.Map;
 public class SaidaArquivosCSV{
 	
 	private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss");
-	private static final Path PASTA_SAIDA = Path.of("../saida");
+	private static final Path PASTA_SAIDA = Path.of("saida");
 	
 	public SaidaArquivosCSV(){}
 	
-	public static void exportarCSV(Set<Android> Androides) throws ArquivoException{
+	public static void exportarCSV(Set<Androide> androides) throws ArquivoException{
 		Path caminhoFinal = prepararCaminho("androides");
 		
 		try	(BufferedWriter escritor = Files.newBufferedWriter(caminhoFinal, StandardCharsets.UTF_8)){
 			escritor.write("modelo;nome;idade;nivel;experiencia;bateria;lubrificacao;estabilidade");
 			escritor.newLine();
 			
-			for (Android a : Androides) {
+			for (Androide a : androides) {
 				escritor.write(a.paraCSV());
 				escritor.newLine();
 			}

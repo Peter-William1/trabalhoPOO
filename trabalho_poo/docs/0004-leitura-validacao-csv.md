@@ -10,7 +10,7 @@ O sistema necessita importar registros de modelos e insumos a partir de arquivos
 Conforme as regras do projeto, a leitura deve ser feita utilizando apenas recursos nativos da linguagem Java (sem bibliotecas externas como OpenCSV ou Apache Commons CSV). Além disso, os arquivos de entrada podem apresentar inconsistências como linhas em branco, colunas faltantes, espaços extras nas extremidades ou no meio dos textos, variações entre maiúsculas e minúsculas, códigos de modelo/insumo inexistentes e valores numéricos fora das faixas permitidas. O sistema não deve interromper toda a importação quando encontrar uma linha inválida; ele deve avisar sobre o erro e continuar processando o restante do arquivo.
 
 ## Decisão
-Implementar a leitura e a validação de arquivos CSV na classe `LeitorCSV` (pacote `excecoes`) combinada com a exceção personalizada `ArquivoException` (pacote `excecoes`), adotando as seguintes estratégias:
+Implementar a leitura e a validação de arquivos CSV na classe `LeitorCSV` (pacote `entradaesaidacsv`) combinada com a exceção personalizada `ArquivoException` (pacote `excecoes`), adotando as seguintes estratégias:
 
 1. **Leitura nativa via API `java.io`:** Utilização de `BufferedReader` encapsulando um `FileReader` dentro de um bloco *try-with-resources* no método `lerArquivo(String arquivoCSV)`. O fluxo ignora a primeira linha (cabeçalho) por meio de uma flag booleana (`primeiraLinha`) e descarta linhas vazias com `linha.isBlank()`.
 2. **Separação e normalização sem dependências externas:** Uso de `linha.split(";", -1)` (o parâmetro `-1` preserva campos vazios no final da linha para não mascarar erros de contagem de colunas). Em seguida, cada célula é padronizada individualmente com `.trim().toUpperCase().replaceAll("\\s+", "_")`, eliminando espaços nas pontas e substituindo múltiplos espaços internos por sublinhado (`_`).
@@ -34,5 +34,5 @@ Implementar a leitura e a validação de arquivos CSV na classe `LeitorCSV` (pac
   * **OCP (Open/Closed Principle):** Impactado negativamente pela ausência de um leitor genérico; adicionar novos modelos, insumos ou tipos de validação exige modificar diretamente o código-fonte de `LeitorCSV`.
 
 ## Classes e pacotes afetados
-* `excecoes.LeitorCSV` — Classe principal responsável pela leitura via `BufferedReader`, normalização das strings e validação estrutural e numérica das linhas.
+* `entradaesaidacsv.LeitorCSV` — Classe principal responsável pela leitura via `BufferedReader`, normalização das strings e validação estrutural e numérica das linhas.
 * `excecoes.ArquivoException` — Exceção verificada (*checked exception*) customizada para encapsular o caminho do arquivo, a linha com erro e a causa da falha.

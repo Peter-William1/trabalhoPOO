@@ -1,7 +1,7 @@
-package Modelos;
+package modelos;
 
-import HabilidadesEspeciais.Submersivel;
 import excecoes.AtividadeNaoPermitidaException;
+import habilidades.Submersivel;
 
 /**
  * Representa o modelo de androide Nautilus, especializado em pesquisa submarina
@@ -14,7 +14,7 @@ public class Nautilus extends Androide implements Submersivel {
     public Nautilus(String nome, int idade, int experiencia, int bateria, int lubrificacao, int estabilidade, int nivel) {
         super(nome, idade, experiencia, bateria, lubrificacao, estabilidade, nivel);
     }
-    
+
     @Override
     public void submergir() throws AtividadeNaoPermitidaException {
         if (!verificaAtivo()) {

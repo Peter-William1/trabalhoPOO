@@ -1,4 +1,4 @@
-package Enums;
+package comportamentos;
 
 /**
  * Define o valor a ser incrementado ou decrescido em um atibruto em relação com o nivel do Androide

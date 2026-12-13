@@ -1,4 +1,4 @@
-package HabilidadesEspeciais;
+package habilidades;
 
 import excecoes.AtividadeNaoPermitidaException;
 

@@ -1,7 +1,7 @@
-package Modelos;
+package modelos;
 
-import HabilidadesEspeciais.Holografico;
 import excecoes.AtividadeNaoPermitidaException;
+import habilidades.Holografico;
 
 /**
  * Representa o modelo de androide Holo, voltado para recepção com projetor

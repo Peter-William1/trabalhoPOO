@@ -1,7 +1,7 @@
-package Modelos;
+package modelos;
 
-import HabilidadesEspeciais.AutoReparavel;
 import excecoes.AtividadeNaoPermitidaException;
+import habilidades.AutoReparavel;
 
 /**
  * Representa o modelo de androide Titã, unidade industrial de carga pesada

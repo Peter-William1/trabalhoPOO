@@ -1,11 +1,17 @@
-package Modelos;
+package modelos;
 
-import Almoxarifado.Almoxarifado;
-import Almoxarifado.Insumos;
-import Enums.*;
+import almoxarifado.Almoxarifado;
+import almoxarifado.Insumos;
+import comportamentos.*;
 import excecoes.AlmoxarifadoException;
+import java.util.Objects;
 
-
+/**
+ * Classe abstrata base que representa um androide da oficina, concentrando
+ * atributos de estado, limites, progressão de nível e validação das atividades.
+ *
+ * @author Peter William Borges e Silva
+ */
 public abstract class Androide {
     private String nome;
     private int idade;
@@ -44,8 +50,10 @@ public abstract class Androide {
 
     public void exibirInformacoes(){
         System.out.println("---INFORMACOES---" +
+                "\n Modelo: " + getCodigoModelo() +
                 "\n Nome: " + this.nome +
                 "\n Idade: " + this.idade +
+                "\n Nível: " + this.nivel +
                 "\n Porcentagem da bateria: " + this.bateria +
                 "\n EXP: " + this.experiencia +
                 "\n Lubrificação: " + this.lubrificacao +
@@ -112,7 +120,7 @@ public abstract class Androide {
 
     protected void recarregar(){}
 
-    public void verificaRecarregar(){
+    public boolean verificaRecarregar(){
         if(verificaAtivo()){
             if (!this.podeRecarregar){
                 System.out.println("Recarga recente! Realize outra ação antes de recarregar!");
@@ -121,16 +129,18 @@ public abstract class Androide {
             }else {
                 recarregar();
                 this.podeRecarregar = false;
+                return true;
             }
         }else{
             System.out.println("Androide Desativado!");
         }
+        return false;
     }
 
 
     protected void treinarNoCircuito(int modificador){}
 
-    public void verificaTreinar(){
+    public boolean verificaTreinar(){
         if (verificaAtivo()){
             if (this.integridade <= 40 ){
                 System.out.println("Integridade insuficiente para realizar essa ação!");
@@ -142,16 +152,18 @@ public abstract class Androide {
                 int modificador = ModificadorNivel.getModificador(this.nivel).getValor();
                 treinarNoCircuito(modificador);
                 this.podeRecarregar = true;
+                return true;
             }
         }else{
             System.out.println("Androide Desativado!");
         }
+        return false;
     }
 
 
     protected void mapearSetor(int modificador){}
 
-    public void verificaMapear(){
+    public boolean verificaMapear(){
         if (verificaAtivo()){
             if (this.integridade <= 20){
                 System.out.println("Integridade insuficiente para realizar essa ação!");
@@ -163,15 +175,17 @@ public abstract class Androide {
                 int modificador = ModificadorNivel.getModificador(this.nivel).getValor();
                 mapearSetor(modificador);
                 this.podeRecarregar = true;
+                return true;
             }
         }else{
             System.out.println("Androide Desativado!");
         }
+        return false;
     }
 
     protected void executarDiagnostico(int modificador){}
 
-    public void verificaDiagnostico(){
+    public boolean verificaDiagnostico(){
         if (verificaAtivo()){
             if (this.integridade <= 20){
                 System.out.println("Integridade insuficiente para realizar essa ação!");
@@ -183,10 +197,12 @@ public abstract class Androide {
                 int modificador = ModificadorNivel.getModificador(this.nivel).getValor();
                 executarDiagnostico(modificador);
                 this.podeRecarregar = true;
+                return true;
             }
         }else{
             System.out.println("Androide Desativado!");
         }
+        return false;
     }
 
     public void atualizaPodeDisputar(){
@@ -197,7 +213,7 @@ public abstract class Androide {
 
     protected void disputarCompRobotica(int modificador){}
 
-    public void verDisputaRob(){
+    public boolean verDisputaRob(){
         atualizaPodeDisputar();
 
         if (verificaAtivo()){
@@ -214,17 +230,19 @@ public abstract class Androide {
                 disputarCompRobotica(modificador);
                 this.jaDisputou=true;
                 this.podeRecarregar = true;
+                return true;
             }else{
                 System.out.println("Nível precisa ser múltiplo de 15 e maior que zero para disputar!");
             }
         }else{
             System.out.println("Androide Desativado!");
         }
+        return false;
     }
 
     protected void lubrificar(){}
 
-    public void verLubrificar(){
+    public boolean verLubrificar(){
         if(verificaAtivo()){
             if(this.lubrificacao >= 90){
                 System.out.println("Lubrificação acima de 90%!");
@@ -232,10 +250,12 @@ public abstract class Androide {
             }else{
                 lubrificar();
                 this.podeRecarregar = true;
+                return true;
             }
         }else{
             System.out.println("Androide Desativado!");
         }
+        return false;
     }
 
     public boolean verLubrificar(Insumos insumo, Almoxarifado almoxarifado) {
@@ -292,9 +312,47 @@ public abstract class Androide {
         this.ativo = verificaAtivo();
     }
 
+    public String paraCSV() {
+        return getCodigoModelo() + ";"
+                + this.nome + ";"
+                + this.idade + ";"
+                + this.nivel + ";"
+                + this.experiencia + ";"
+                + this.bateria + ";"
+                + this.lubrificacao + ";"
+                + this.estabilidade;
+    }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Androide outro = (Androide) obj;
+        return this.idade == outro.idade
+                && this.nivel == outro.nivel
+                && this.experiencia == outro.experiencia
+                && this.bateria == outro.bateria
+                && this.lubrificacao == outro.lubrificacao
+                && this.estabilidade == outro.estabilidade
+                && Objects.equals(this.nome, outro.nome);
+    }
 
-
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                getCodigoModelo(),
+                this.nome,
+                this.idade,
+                this.nivel,
+                this.experiencia,
+                this.bateria,
+                this.lubrificacao,
+                this.estabilidade);
+    }
 
 }
 

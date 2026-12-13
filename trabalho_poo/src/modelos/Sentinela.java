@@ -1,4 +1,4 @@
-package Modelos;
+package modelos;
 
 /**
  * Representa o modelo de androide Sentinela, voltado para vigilância noturna

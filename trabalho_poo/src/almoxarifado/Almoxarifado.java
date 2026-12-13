@@ -1,4 +1,4 @@
-package Almoxarifado;
+package almoxarifado;
 
 import excecoes.AlmoxarifadoException;
 import java.util.Collections;

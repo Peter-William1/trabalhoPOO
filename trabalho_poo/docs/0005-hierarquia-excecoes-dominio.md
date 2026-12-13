@@ -12,7 +12,7 @@ Criar o pacote `excecoes` contendo quatro exceções checadas (herdando diretame
 - `AndroideInvalidoException`: validações de construção, duplicidade, frota vazia e seleção inválida.
 - `AtividadeNaoPermitidaException`: pré-requisitos de integridade, bateria, lubrificação, restrições de recarga, competições e habilidades especiais.
 - `AlmoxarifadoException`: ausência de unidades em estoque e incompatibilidade entre insumo e modelo de androide.
-- `ArquivoOficinaException`: falhas de I/O, codificação UTF-8, cabeçalho inválido ou arquivos vazios nos CSVs de entrada e saída (com suporte a encadeamento via `Throwable`).
+- `ArquivoException`: falhas de I/O, codificação UTF-8, cabeçalho inválido ou arquivos vazios nos CSVs de entrada e saída (com suporte a encadeamento via `Throwable`).
 
 Condições previstas no fluxo normal (como exibir estatísticas com frota vazia, pular linhas em branco e ignorar registros duplicados durante a leitura de CSV) serão tratadas preventivamente com estruturas condicionais (`if/else`), sem lançar exceções.
 
@@ -27,4 +27,4 @@ Condições previstas no fluxo normal (como exibir estatísticas com frota vazia
 - **Negativo:** Exige a declaração explícita de `throws` nas assinaturas dos métodos intermediários até o ponto de captura.
 
 ## Classes e pacotes afetados
-excecoes.AndroideInvalidoException, excecoes.AtividadeNaoPermitidaException, excecoes.AlmoxarifadoException, excecoes.ArquivoOficinaException (e as classes que os invocam nos pacotes de modelo, arquivo e menu principal)
+excecoes.AndroideInvalidoException, excecoes.AtividadeNaoPermitidaException, excecoes.AlmoxarifadoException, excecoes.ArquivoException (e as classes que os invocam nos pacotes de modelo, arquivo e menu principal)

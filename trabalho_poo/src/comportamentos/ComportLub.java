@@ -1,4 +1,4 @@
-package Enums;
+package comportamentos;
 
 public enum ComportLub {
     LUBRIFICADO("Lubrificando"), RESSECADO("Ressecado");

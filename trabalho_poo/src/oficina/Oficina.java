@@ -1,12 +1,18 @@
 package oficina;
 
 import excecoes.AndroideInvalidoException;
+import modelos.*;
+
 import java.util.*;
-import Modelos.*;
-import EntradaSaidaCSV.LeitorCSV;
-import Almoxarifado.Almoxarifado;
-import Almoxarifado.Insumos;
+
+import almoxarifado.Almoxarifado;
+import almoxarifado.Insumos;
+import entradaesaidacsv.LeitorCSV;
+import entradaesaidacsv.SaidaArquivosCSV;
 import excecoes.AlmoxarifadoException;
+import excecoes.ArquivoException;
+import excecoes.AtividadeNaoPermitidaException;
+import habilidades.*;
 
 
 public class Oficina {
@@ -35,6 +41,7 @@ public class Oficina {
         this.androideSelecionado = null;
         this.almoxarifado = new Almoxarifado();
         carregarEstoqueCSV("dados/estoque.csv");
+        cadastrarAndroide("dados/androides.csv");
     }
 
     public void carregarEstoqueCSV(String caminhoCSV) {
@@ -102,75 +109,94 @@ public class Oficina {
         this.qntdcriados++;
     }
     public void cadastrarAndroide(String arquivoAndroidCSV){
-		
-		List<String[]> dados = LeitorCSV.lerArquivo(arquivoAndroidCSV);
-        
+        List<String[]> dados = LeitorCSV.lerArquivo(arquivoAndroidCSV);
+
         for (String[] linhaCSV : dados) {
-				//modelo;nome;idade;nivel;experiencia;bateria;lubrificacao;estabilidade
-				String modelo    = linhaCSV[0];
-				String nome      = linhaCSV[1];
-				int idade        = linhaCSV[2];
-				int nivel        = linhaCSV[3];
-				int exp          = linhaCSV[4];
-				int bateria      = linhaCSV[5];
-				int lubrificacao = linhaCSV[6];
-				int estabilidade = linhaCSV[7];
-				
-			
-			Androide androide = switch (modelo) {
-				case "Falcao" -> new Falcao(nome, idade,exp,bateria,lubrificacao,estabilidade,nivel);
-				case "Falcao Orbital" -> new FalcaoOrbital(nome, idade,exp,bateria,lubrificacao,estabilidade,nivel);
-				case "Holo" -> new Holo(nome,idade,exp,bateria,lubrificacao,estabilidade,nivel);
-				case "Sentinela" -> new Sentinela(nome, idade,exp,bateria,lubrificacao,estabilidade,nivel);
-				case "Nautilus" -> new Nautilus(nome, idade,exp,bateria,lubrificacao,estabilidade,nivel);
-				case "Tita" -> new Tita(nome, idade,exp,bateria,lubrificacao,estabilidade,nivel);
-				default -> throw new IllegalArgumentException("Modelo inválido: " + modelo);
-			};
+            if (linhaCSV.length < 8) {
+                continue;
+            }
+            try {
+                //modelo;nome;idade;nivel;experiencia;bateria;lubrificacao;estabilidade
+                String modelo    = linhaCSV[0].trim().toUpperCase();
+                String nome      = linhaCSV[1];
+                int idade        = Integer.parseInt(linhaCSV[2].trim());
+                int nivel        = Integer.parseInt(linhaCSV[3].trim());
+                int exp          = Integer.parseInt(linhaCSV[4].trim());
+                int bateria      = Integer.parseInt(linhaCSV[5].trim());
+                int lubrificacao = Integer.parseInt(linhaCSV[6].trim());
+                int estabilidade = Integer.parseInt(linhaCSV[7].trim());
 
-			if (this.androidesCadastrados.isEmpty()){
-				this.androideSelecionado = androide;
-				System.out.println("O androide foi selecioado automaticamente!");
-			}
+                Androide androide = switch (modelo) {
+                    case "FALCAO" -> new Falcao(nome, idade, exp, bateria, lubrificacao, estabilidade, nivel);
+                    case "FALCAO_ORBITAL" -> new FalcaoOrbital(nome, idade, exp, bateria, lubrificacao, estabilidade, nivel);
+                    case "HOLO" -> new Holo(nome, idade, exp, bateria, lubrificacao, estabilidade, nivel);
+                    case "SENTINELA" -> new Sentinela(nome, idade, exp, bateria, lubrificacao, estabilidade, nivel);
+                    case "NAUTILUS" -> new Nautilus(nome, idade, exp, bateria, lubrificacao, estabilidade, nivel);
+                    case "TITA" -> new Tita(nome, idade, exp, bateria, lubrificacao, estabilidade, nivel);
+                    default -> throw new IllegalArgumentException("Modelo inválido: " + modelo);
+                };
 
-			System.out.println("Seu androide foi cadastrado com sucesso!");
-			this.androidesCadastrados.add(androide);
-			this.qntdcriados++;
-		}
+                if (this.androidesCadastrados.add(androide)) {
+                    if (this.androideSelecionado == null) {
+                        this.androideSelecionado = androide;
+                        System.out.println("O androide foi selecioado automaticamente!");
+                    }
+                    System.out.println("Seu androide foi cadastrado com sucesso!");
+                    this.qntdcriados++;
+                } else {
+                    System.out.println("Androide duplicado ignorado: " + nome);
+                }
+            } catch (IllegalArgumentException e) {
+                System.out.println("Linha de androide ignorada: " + e.getMessage());
+            }
+        }
     }
 
     public void cadastrarAndroide(){
         Scanner leitor = new Scanner(System.in);
 
-        System.out.println("Digite o nome do Androide:");
-        String nome = leitor.nextLine();
+        try {
+            System.out.println("Digite o nome do Androide:");
+            String nome = leitor.nextLine();
+            if (nome.trim().isEmpty()) {
+                throw new IllegalArgumentException("Nome não pode ser vazio.");
+            }
 
-        System.out.println("Digite a idade do Androide:");
-        int idade = Integer.parseInt(leitor.nextLine());
+            System.out.println("Digite a idade do Androide:");
+            int idade = Integer.parseInt(leitor.nextLine().trim());
+            if (idade < 0) {
+                throw new IllegalArgumentException("Idade não pode ser negativa.");
+            }
 
+            System.out.println("Qual o modelo do Androide?");
+            System.out.println("1.Falcão 2.Holo 3.Sentinela 4.Nautilus 5.Titã 6.Falcão Orbital");
+            String modelo = leitor.nextLine().trim();
 
-        System.out.println("Qual o modelo do Androide?");
-        System.out.println("1.Falcão 2.Holo 3.Sentinela 4.Nautilus 5.Titã 6.Falcão Orbital");
-        String modelo = leitor.nextLine();
+            Androide androide = switch (modelo) {
+                case "1" -> new Falcao(nome, idade,0,80,80,80,0);
+                case "2" -> new Holo(nome, idade,0,80,80,80,0);
+                case "3" -> new Sentinela(nome, idade,0,80,80,80,0);
+                case "4" -> new Nautilus(nome, idade,0,80,80,80,0);
+                case "5" -> new Tita(nome, idade,0,80,80,80,0);
+                case "6" -> new FalcaoOrbital(nome, idade,0,80,80,80,0);
+                default -> throw new IllegalArgumentException("Modelo inválido: " + modelo);
+            };
 
-        Androide androide = switch (modelo) {
-            case "1" -> new Falcao(nome, idade,0,80,80,80,0);
-            case "2" -> new Holo(nome, idade,0,80,80,80,0);
-            case "3" -> new Sentinela(nome, idade,0,80,80,80,0);
-            case "4" -> new Nautilus(nome, idade,0,80,80,80,0);
-            case "5" -> new Tita(nome, idade,0,80,80,80,0);
-            case "6" -> new FalcaoOrbital(nome, idade,0,80,80,80,0);
-            default -> throw new IllegalArgumentException("Modelo inválido: " + modelo);
-        };
-
-        System.out.println("Seu androide foi cadastrado com sucesso!");
-        if (this.androidesCadastrados.isEmpty()){
-            this.androideSelecionado = androide;
-            System.out.println("O androide foi selecioado automaticamente!");
+            if (this.androidesCadastrados.add(androide)) {
+                System.out.println("Seu androide foi cadastrado com sucesso!");
+                if (this.androideSelecionado == null) {
+                    this.androideSelecionado = androide;
+                    System.out.println("O androide foi selecioado automaticamente!");
+                }
+                this.qntdcriados++;
+            } else {
+                System.out.println("Androide duplicado! Já existe um androide idêntico cadastrado.");
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Idade inválida! Digite um número inteiro.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Erro no cadastro: " + e.getMessage());
         }
-
-        this.androidesCadastrados.add(androide);
-        this.qntdcriados++;
-
     }
 
     public void listarAndroides(){
@@ -189,7 +215,111 @@ public class Oficina {
 
     public void removerAndroide(Androide androide){
         this.androidesCadastrados.remove(androide);
+        if (androide == this.androideSelecionado) {
+            this.androideSelecionado = this.androidesCadastrados.isEmpty()
+                    ? null
+                    : this.androidesCadastrados.iterator().next();
+        }
+    }
 
+    public void selecionarAndroide(Scanner leitor) {
+        if (this.androidesCadastrados.isEmpty()) {
+            System.out.println("Nenhum androide cadastrado!");
+            return;
+        }
+        List<Androide> lista = new ArrayList<>(this.androidesCadastrados);
+        System.out.println("Selecione o androide:");
+        for (int i = 0; i < lista.size(); i++) {
+            Androide a = lista.get(i);
+            System.out.println((i + 1) + ". [" + a.getCodigoModelo() + "] " + a.getNome() + " (nível " + a.getNivel() + ")");
+        }
+        try {
+            int escolha = Integer.parseInt(leitor.nextLine().trim()) - 1;
+            if (escolha >= 0 && escolha < lista.size()) {
+                this.androideSelecionado = lista.get(escolha);
+                System.out.println("Androide selecionado: " + this.androideSelecionado.getNome());
+            } else {
+                System.out.println("Opção inválida!");
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Digite um número válido!");
+        }
+    }
+
+    public void usarHabilidadeEspecial(Scanner leitor) {
+        if (this.androideSelecionado == null) {
+            System.out.println("Nenhum androide selecionado!");
+            return;
+        }
+        try {
+            if (this.androideSelecionado instanceof Voador && this.androideSelecionado instanceof Autodidata) {
+                System.out.println("Escolha a habilidade especial:");
+                System.out.println("1. Voar | 2. Aprender por Reforço");
+                String escolha = leitor.nextLine().trim();
+                if ("1".equals(escolha)) {
+                    ((Voador) this.androideSelecionado).voar();
+                    System.out.println("Voo de calibração realizado!");
+                    passarTempo();
+                } else if ("2".equals(escolha)) {
+                    ((Autodidata) this.androideSelecionado).aprenderPorReforco();
+                    System.out.println("Aprendizado por reforço concluído!");
+                    passarTempo();
+                } else {
+                    System.out.println("Opção de habilidade inválida!");
+                }
+            } else if (this.androideSelecionado instanceof Voador) {
+                ((Voador) this.androideSelecionado).voar();
+                System.out.println("Voo de calibração realizado!");
+                passarTempo();
+            } else if (this.androideSelecionado instanceof Holografico) {
+                ((Holografico) this.androideSelecionado).projetarHolograma();
+                System.out.println("Projeção holográfica realizada!");
+                passarTempo();
+            } else if (this.androideSelecionado instanceof Submersivel) {
+                ((Submersivel) this.androideSelecionado).submergir();
+                System.out.println("Submersão no tanque realizada!");
+                passarTempo();
+            } else if (this.androideSelecionado instanceof AutoReparavel) {
+                ((AutoReparavel) this.androideSelecionado).executarAutoReparo();
+                System.out.println("Auto-reparo executado!");
+                passarTempo();
+            } else {
+                System.out.println("Este modelo não possui habilidade especial.");
+            }
+        } catch (AtividadeNaoPermitidaException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public void menuArquivosCSV(Scanner leitor) {
+        System.out.println("--- ARQUIVOS CSV ---");
+        System.out.println("1. Exportar Estatísticas (CSV)");
+        System.out.println("2. Importar Androides (CSV)");
+        System.out.println("3. Exportar Androides (CSV)");
+        System.out.println("0. Voltar");
+        String escolha = leitor.nextLine().trim();
+        switch (escolha) {
+            case "1":
+                exportarEstatisticasCSV();
+                break;
+            case "2":
+                System.out.println("Digite o caminho do arquivo CSV (ex: dados/androides.csv):");
+                String caminho = leitor.nextLine().trim();
+                cadastrarAndroide(caminho);
+                break;
+            case "3":
+                try {
+                    SaidaArquivosCSV.exportarCSV(this.androidesCadastrados);
+                    System.out.println("Androides exportados com sucesso!");
+                } catch (ArquivoException e) {
+                    System.out.println(e.getMessage());
+                }
+                break;
+            case "0":
+                break;
+            default:
+                System.out.println("Opção inválida!");
+        }
     }
 
     public void contarQntdModelos(){
@@ -295,29 +425,53 @@ public class Oficina {
     }
     
     public void exportarEstatisticasCSV(){
-		Map<String, String> est = new LinkedHashMap<>();
-		est.put("TOTAL_ANDROIDES_CRIADOS", String.valueOf(this.qntdmodelo.entrySet()));
-		
-		est.put("FALCAO",         String.valueOf(totalTreinos));
-		est.put("FALCAO_ORBITAL", String.valueOf(totalTreinos));
-		est.put("HOLO",           String.valueOf(totalTreinos));
-		est.put("NAUTILUS",       String.valueOf(totalTreinos));
-		est.put("SENTINELA",      String.valueOf(totalTreinos));
-		est.put("TITA",           String.valueOf(totalTreinos));
-		
-		est.put("ANDROIDE_MAIOR_NIVEL",     maiorNivel());
-		est.put("ANDROIDE_MENOR_NIVEL",     menorNivel());
-		est.put("ANDROIDES_ATIVOS",         menorNivel());
-		est.put("ANDROIDES_DESATIVADOS",    menorNivel());
-		est.put("TURNO_ATUAL",              menorNivel());
-		est.put("TURNO_TEMPO_UTILIZADO",    menorNivel());
-		est.put("INSUMOS_ALMOXARIFADO",    menorNivel());
+        contarQntdModelos();
 
-		
-        
-// Na Ação 15:
-SaidaArquivosCSV.exportarEstatisticas(stats);
-	}
+        int ativos = 0;
+        int inativos = 0;
+        Androide maior = null;
+        Androide menor = null;
+
+        for (Androide androide : this.androidesCadastrados) {
+            if (androide.verificaAtivo()) {
+                ativos++;
+            } else {
+                inativos++;
+            }
+            if (maior == null || androide.getNivel() > maior.getNivel()) {
+                maior = androide;
+            }
+            if (menor == null || androide.getNivel() < menor.getNivel()) {
+                menor = androide;
+            }
+        }
+
+        Map<String, String> est = new LinkedHashMap<>();
+        est.put("TOTAL_ANDROIDES_CRIADOS", String.valueOf(this.qntdcriados));
+        est.put("FALCAO", String.valueOf(this.qntdmodelo.getOrDefault("Falcao", 0)));
+        est.put("FALCAO_ORBITAL", String.valueOf(this.qntdmodelo.getOrDefault("Falcao Orbital", 0)));
+        est.put("HOLO", String.valueOf(this.qntdmodelo.getOrDefault("Holo", 0)));
+        est.put("NAUTILUS", String.valueOf(this.qntdmodelo.getOrDefault("Nautilus", 0)));
+        est.put("SENTINELA", String.valueOf(this.qntdmodelo.getOrDefault("Sentinela", 0)));
+        est.put("TITA", String.valueOf(this.qntdmodelo.getOrDefault("Tita", 0)));
+        est.put("ANDROIDE_MAIOR_NIVEL", maior == null ? "Nenhum" : maior.getNome() + " (nivel " + maior.getNivel() + ")");
+        est.put("ANDROIDE_MENOR_NIVEL", menor == null ? "Nenhum" : menor.getNome() + " (nivel " + menor.getNivel() + ")");
+        est.put("ANDROIDES_ATIVOS", String.valueOf(ativos));
+        est.put("ANDROIDES_DESATIVADOS", String.valueOf(inativos));
+        est.put("TURNO_ATUAL", String.valueOf(this.turno));
+        est.put("TURNO_TEMPO_UTILIZADO", String.valueOf(this.unitempo));
+
+        for (Map.Entry<Insumos, Integer> entry : this.almoxarifado.getEstoque().entrySet()) {
+            est.put("INSUMO_" + entry.getKey().name(), String.valueOf(entry.getValue()));
+        }
+
+        try {
+            SaidaArquivosCSV.exportarCSV(est);
+            System.out.println("Estatísticas exportadas com sucesso!");
+        } catch (ArquivoException e) {
+            System.out.println(e.getMessage());
+        }
+    }
 
 
 
@@ -378,7 +532,7 @@ SaidaArquivosCSV.exportarEstatisticas(stats);
                 estatisticasDaOficina();
                 break;
             case "4":
-                System.out.println(" ");
+                menuArquivosCSV(leitor);
                 break;
             case "5":
                 reporAlmoxarifado();
@@ -446,16 +600,19 @@ SaidaArquivosCSV.exportarEstatisticas(stats);
 
         switch (opcao){
             case "1":
-               this.androideSelecionado.verificaTreinar();
-               passarTempo();
+                if (this.androideSelecionado.verificaTreinar()) {
+                    passarTempo();
+                }
                 break;
             case "2":
-                this.androideSelecionado.verificaMapear();
-                passarTempo();
+                if (this.androideSelecionado.verificaMapear()) {
+                    passarTempo();
+                }
                 break;
             case "3":
-                this.androideSelecionado.verificaDiagnostico();
-                passarTempo();
+                if (this.androideSelecionado.verificaDiagnostico()) {
+                    passarTempo();
+                }
                 break;
             case "4":
                 Insumos[] lista = Insumos.values();
@@ -493,8 +650,20 @@ SaidaArquivosCSV.exportarEstatisticas(stats);
                 this.androideSelecionado.exibirEstadoAtual();
                 break;
             case "9":
-                this.androideSelecionado.verificaRecarregar();
-                passarTempo();
+                if (this.androideSelecionado.verificaRecarregar()) {
+                    passarTempo();
+                }
+                break;
+            case "10":
+                if (this.androideSelecionado.verDisputaRob()) {
+                    passarTempo();
+                }
+                break;
+            case "11":
+                usarHabilidadeEspecial(leitor);
+                break;
+            case "12":
+                selecionarAndroide(leitor);
                 break;
             case "0":
                 System.exit(0);

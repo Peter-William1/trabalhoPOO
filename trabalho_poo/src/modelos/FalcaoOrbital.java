@@ -1,7 +1,7 @@
-package Modelos;
+package modelos;
 
-import HabilidadesEspeciais.Autodidata;
 import excecoes.AtividadeNaoPermitidaException;
+import habilidades.Autodidata;
 
 /**
  * Representa o modelo raro Falcão Orbital, versão espacial do Falcão

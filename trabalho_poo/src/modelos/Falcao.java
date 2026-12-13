@@ -1,7 +1,7 @@
-package Modelos;
+package modelos;
 
-import HabilidadesEspeciais.Voador;
 import excecoes.AtividadeNaoPermitidaException;
+import habilidades.Voador;
 
 /**
  * Representa o modelo de androide Falcão, equipado com propulsores para voo

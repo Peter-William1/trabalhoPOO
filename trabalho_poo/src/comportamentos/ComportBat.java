@@ -1,4 +1,4 @@
-package Enums;
+package comportamentos;
 
 /**
  * Define o comportamento a ser exibido pelo atributo bateria no Androide
