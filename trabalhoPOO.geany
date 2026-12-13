@@ -28,10 +28,10 @@ long_line_behaviour=1
 long_line_column=82
 
 [files]
-current_page=2
-FILE_NAME_0=156;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2FEntradaSaidaCSV%2FSaidaArquivosCSV.java;0;4
-FILE_NAME_1=750;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2FEntradaSaidaCSV%2FLeitorCSV.java;0;4
-FILE_NAME_2=2935;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Foficina%2FOficina.java;0;4
+current_page=0
+FILE_NAME_0=1637;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2FEntradaSaidaCSV%2FSaidaArquivosCSV.java;0;4
+FILE_NAME_1=809;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2FEntradaSaidaCSV%2FLeitorCSV.java;0;4
+FILE_NAME_2=281;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Foficina%2FOficina.java;0;4
 FILE_NAME_3=244;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2FMain.java;0;4
 
 [VTE]
