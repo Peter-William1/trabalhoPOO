@@ -20,26 +20,22 @@ import java.util.List;
  */
  
 public class LeitorCSV{
-		private String CAMINHO_ARQUIVO;
-		private static int TAMANHO_CABECALHO = 8;
-		int numLinha;
+		private static final int TAMANHO_ESTOQUE = 2;
+    private static final int TAMANHO_FROTA = 8;
 
-		List<String> modelosValidos = new ArrayList<>();
-		List<String> insumosValidos = new ArrayList<>();
+		private static final List<String> MODELOS_VALIDOS = List.of(
+			"FALCAO", "FALCAO_ORBITAL", "HOLO", "SENTINELA", "NAUTILUS", "TITA");
+			
+		private static final List<String> INSUMOS_VALIDOS = List.of(
+			"OLEO_SINTETICO", "OLEO_AVIACAO", "LUBRIFICANTE_GRAFITE", 
+		    "OLEO_SILICONE", "GRAXA_LITIO", "GRAXA_ALTA_PRESSAO", "KIT_MANUTENCAO");
 		
+	public LeitorCSV(){}
+		
+	public static List<String[]> lerArquivo(String arquivoCSV){
+		String CAMINHO_ARQUIVO = arquivoCSV;
+		int numLinha = 0;
 		List<String[]> registrosValidos = new ArrayList<>();
-		
-	public LeitorCSV(){
-		this.numLinha = 0;
-		this.modelosValidos = List.of("FALCAO", "FALCAO_ORBITAL", "HOLO", "SENTINELA", "NAUTILUS", "TITA");
-		this.insumosValidos = List.of("OLEO_SINTETICO", "OLEO_AVIACAO", "LUBRIFICANTE_GRAFITE", 
-		                                  "OLEO_SILICONE", "GRAXA_LITIO", "GRAXA_ALTA_PRESSAO", "KIT_MANUTENCAO");
-		
-	}
-		
-	public List<String[]> lerArquivo(String arquivoCSV){
-		this.CAMINHO_ARQUIVO = arquivoCSV;
-		this.numLinha = 0;
 		boolean primeiraLinha = true;
 		String linha;
 		
@@ -67,7 +63,7 @@ public class LeitorCSV{
 						colunas[i] = colunas[i].trim().toUpperCase().replaceAll("\\s+", "_");
 					}
 					
-					validarLinha(colunas, numLinha);
+					validarLinha(colunas, numLinha, CAMINHO_ARQUIVO);
 					registrosValidos.add(colunas);
 				}
 				catch(ArquivoException e){
@@ -81,48 +77,70 @@ public class LeitorCSV{
 					e));
 		}
 		catch (IOException e){
-			System.err.println(new ArquivoException(CAMINHO_ARQUIVO,
-					"Não foi possível ler o arquivo",
-					e));
+			System.err.println("Diretório atual: " + System.getProperty("user.dir"));
+			System.err.println("Motivo real: " + e.getClass().getSimpleName() + " - " + e.getMessage());
 		}
 		return registrosValidos;
 	}
 	
-	private void validarLinha(String[] colunas, int numLinha) throws ArquivoException{
-		//confere se a linha não tem algo faltando
-		if (colunas.length != TAMANHO_CABECALHO){
-			throw new ArquivoException(this.CAMINHO_ARQUIVO, 
-									   "Linha: " + numLinha + "ignorada - Quantidade de colunas inválidas");
+	private static void validarLinha(String[] colunas, int numLinha, String CAMINHO_ARQUIVO) throws ArquivoException{
+		
+		//confere se a linha não tem quantidades de colunas validas
+		if (colunas.length != TAMANHO_ESTOQUE && colunas.length != TAMANHO_FROTA){
+			throw new ArquivoException(
+				CAMINHO_ARQUIVO, 
+				"Linha: " + numLinha + "ignorada - Quantidade de colunas inválidas");
 		}
 		
-		//confere se o modelo ou insumo é válido
-		String itemAtual = colunas[0].trim(); //trim pula espaços em branco
-		if (!modelosValidos.contains(itemAtual) && !insumosValidos.contains(itemAtual)) {
-			throw new ArquivoException(this.CAMINHO_ARQUIVO,
-				                       "Linha: " + numLinha + " ignorada - Modelo/Insumo inválido");
-		}
-		
-		for (int item = 2; item < colunas.length; item++) {
+		String itemAtual = colunas[0].trim();
+		if (colunas.length == TAMANHO_ESTOQUE) { //confere se o insumo é válido
+			if (!INSUMOS_VALIDOS.contains(itemAtual)) {
+				throw new ArquivoException(
+					CAMINHO_ARQUIVO,
+					"Linha: " + numLinha + " ignorada - Modelo/Insumo inválido");
+			}
 			try {
-				// Converte a String para número
-				int valor = Integer.parseInt(colunas[item].trim());
-
+				int valor = Integer.parseInt(colunas[1].trim()); // Converte a String para número
+				
 				if (valor < 0) {
-					throw new ArquivoException(this.CAMINHO_ARQUIVO, 
-						                       "Linha: " + numLinha + " ignorada - valor negativo");
+					throw new ArquivoException(
+						CAMINHO_ARQUIVO, 
+						"Linha: " + numLinha + " ignorada - valor negativo");
 				}
- 
-				if (valor >= 100) {
-					if (item == 2) {continue;} // Pula limite de idade (coluna 2)
-					
-					throw new ArquivoException(this.CAMINHO_ARQUIVO, 
-						                       "Linha: " + numLinha + " ignorada - valor maior que o limite");
-				}
-
 			}catch (NumberFormatException e) {
-				throw new ArquivoException(this.CAMINHO_ARQUIVO,
+				throw new ArquivoException(
+					CAMINHO_ARQUIVO,
+					"Linha: " + numLinha + " ignorada - formato do valor inválido",
+					e);
+			}
+		}			
+		if (colunas.length == TAMANHO_FROTA) { //confere se o modelo é válido
+			if (!MODELOS_VALIDOS.contains(itemAtual)) {
+				throw new ArquivoException(
+					CAMINHO_ARQUIVO,
+					"Linha: " + numLinha + " ignorada - Modelo/Insumo inválido");
+			}
+			
+			for (int item = 2; item < colunas.length; item++) {
+				try {
+					int valor = Integer.parseInt(colunas[item].trim()); // Converte a String para número
+					if (valor < 0) {
+						throw new ArquivoException(
+							CAMINHO_ARQUIVO, 
+							"Linha: " + numLinha + " ignorada - valor negativo");
+					}
+					if (valor >= 100) {
+						if (item == 2) {continue;} // Pula limite de idade (coluna 2)
+						throw new ArquivoException(
+							CAMINHO_ARQUIVO, 
+							"Linha: " + numLinha + " ignorada - valor maior que o limite");
+					}
+				}catch (NumberFormatException e) {
+					throw new ArquivoException(
+						CAMINHO_ARQUIVO,
 						"Linha: " + numLinha + " ignorada - formato do valor inválido",
 						e);
+				}
 			}
 		}
 	}
