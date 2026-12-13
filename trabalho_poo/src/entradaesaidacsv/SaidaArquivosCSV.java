@@ -12,6 +12,16 @@ import java.time.format.DateTimeFormatter;
 import java.util.Set;
 import java.util.Map;
 
+/**
+ * Responsável por gerar e exportar arquivos CSV contendo o estado dos androides
+ * cadastrados e os indicadores estatísticos da simulação. Cria automaticamente
+ * o diretório de saída e utiliza nomenclatura baseada em data, hora e sufixo
+ * incremental para evitar a sobrescrita de exportações anteriores, encapsulando
+ * falhas de escrita em exceções de domínio.
+ *
+ * @author Pedro Henrique Gonçalves Borgerth
+ */
+
 public class SaidaArquivosCSV{
 	
 	private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss");

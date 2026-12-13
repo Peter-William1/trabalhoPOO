@@ -1,5 +1,15 @@
 package oficina;
 
+/*
+ * Centraliza os templates de menus, mensagens de validação e representações
+ * visuais em arte ASCII exibidas na interface textual da oficina. Fornece
+ * constantes estáticas para telas fixas e métodos utilitários para montar
+ * dinamicamente os menus do androide selecionado conforme seu nome e modelo.
+ *
+ * @author Peter William Borges e Silva
+ * @author Pedro Henrique Gonçalves Borgerth
+ */
+ 
 public class Telas {
     private Telas(){}
 

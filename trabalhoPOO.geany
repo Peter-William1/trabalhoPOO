@@ -28,11 +28,11 @@ long_line_behaviour=1
 long_line_column=82
 
 [files]
-current_page=1
-FILE_NAME_0=184;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2FMain.java;0;4
-FILE_NAME_1=23682;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Foficina%2FOficina.java;0;4
-FILE_NAME_2=8808;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Foficina%2FTelas.java;0;4
-FILE_NAME_3=8900;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Fmodelos%2FAndroide.java;0;4
+current_page=3
+FILE_NAME_0=10460;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Foficina%2FTelas.java;0;4
+FILE_NAME_1=412;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Fexcecoes%2FAtividadeNaoPermitidaException.java;0;4
+FILE_NAME_2=2848;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Fentradaesaidacsv%2FSaidaArquivosCSV.java;0;4
+FILE_NAME_3=0;Java;0;EUTF-8;1;1;1;%2Fhome%2Fpedro%2FÁrea%20de%20trabalho%2FProjetos%2FtrabalhoPOO%2Ftrabalho_poo%2Fsrc%2Fentradaesaidacsv%2FLeitorCSV.java;0;4
 
 [VTE]
 last_dir=/home/pedro

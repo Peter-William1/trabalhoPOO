@@ -14,7 +14,18 @@ import excecoes.ArquivoException;
 import excecoes.AtividadeNaoPermitidaException;
 import habilidades.*;
 
-
+/**
+ * Classe controladora e fachada principal da aplicação de simulação da oficina
+ * de androides. Coordena o fluxo de navegação pelos menus interativos de console,
+ * o ciclo de vida e cadastro dos diferentes modelos de androides (via entrada
+ * manual, parâmetros ou importação de arquivos CSV), o controle de passagem de
+ * unidades de tempo e turnos com desgaste periódico dos equipamentos ativos,
+ * o gerenciamento e reposição de insumos do almoxarifado, a execução de ações,
+ * manutenções e habilidades especiais polimórficas do androide selecionado,
+ * além da apuração e exportação de estatísticas gerais do sistema.
+ *
+ * @author Peter William Borges e Silva
+ */
 public class Oficina {
     private int unitempo;
     private int turno;
