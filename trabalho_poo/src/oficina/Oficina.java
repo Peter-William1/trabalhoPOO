@@ -70,6 +70,36 @@ public class Oficina {
         this.androidesCadastrados.add(androide);
         this.qntdcriados++;
     }
+    public void cadastrarAndroide(String[] linhaCSV){
+		//modelo;nome;idade;nivel;experiencia;bateria;lubrificacao;estabilidade
+	    String modelo    = linhaCSV[0];
+	    String nome      = linhaCSV[1];
+		int idade        = linhaCSV[2];
+		int nivel        = linhaCSV[3];
+		int exp          = linhaCSV[4];
+		int bateria      = linhaCSV[5];
+		int lubrificacao = linhaCSV[6];
+		int estabilidade = linhaCSV[7];
+		
+        Androide androide = switch (modelo) {
+            case "Falcao" -> new Falcao(nome, idade,exp,bateria,lubrificacao,estabilidade,nivel);
+            case "Falcao Orbital" -> new FalcaoOrbital(nome, idade,exp,bateria,lubrificacao,estabilidade,nivel);
+            case "Holo" -> new Holo(nome,idade,exp,bateria,lubrificacao,estabilidade,nivel);
+            case "Sentinela" -> new Sentinela(nome, idade,exp,bateria,lubrificacao,estabilidade,nivel);
+            case "Nautilus" -> new Nautilus(nome, idade,exp,bateria,lubrificacao,estabilidade,nivel);
+            case "Tita" -> new Tita(nome, idade,exp,bateria,lubrificacao,estabilidade,nivel);
+            default -> throw new IllegalArgumentException("Modelo inválido: " + modelo);
+        };
+
+        if (this.androidesCadastrados.isEmpty()){
+            this.androideSelecionado = androide;
+            System.out.println("O androide foi selecioado automaticamente!");
+        }
+
+        System.out.println("Seu androide foi cadastrado com sucesso!");
+        this.androidesCadastrados.add(androide);
+        this.qntdcriados++;
+    }
 
     public void cadastrarAndroide(){
         Scanner leitor = new Scanner(System.in);
