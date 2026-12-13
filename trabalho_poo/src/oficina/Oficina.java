@@ -133,7 +133,7 @@ public class Oficina {
                     case "SENTINELA" -> new Sentinela(nome, idade, exp, bateria, lubrificacao, estabilidade, nivel);
                     case "NAUTILUS" -> new Nautilus(nome, idade, exp, bateria, lubrificacao, estabilidade, nivel);
                     case "TITA" -> new Tita(nome, idade, exp, bateria, lubrificacao, estabilidade, nivel);
-                    default -> throw new IllegalArgumentException("Modelo inválido: " + modelo);
+                    default -> throw new AndroideInvalidoException("Modelo inválido: " + modelo);
                 };
 
                 if (this.androidesCadastrados.add(androide)) {
@@ -146,7 +146,7 @@ public class Oficina {
                 } else {
                     System.out.println("Androide duplicado ignorado: " + nome);
                 }
-            } catch (IllegalArgumentException e) {
+            } catch (AndroideInvalidoException | NumberFormatException e) {
                 System.out.println("Linha de androide ignorada: " + e.getMessage());
             }
         }
@@ -159,13 +159,18 @@ public class Oficina {
             System.out.println("Digite o nome do Androide:");
             String nome = leitor.nextLine();
             if (nome.trim().isEmpty()) {
-                throw new IllegalArgumentException("Nome não pode ser vazio.");
+                throw new AndroideInvalidoException("Nome não pode ser vazio.");
             }
 
             System.out.println("Digite a idade do Androide:");
-            int idade = Integer.parseInt(leitor.nextLine().trim());
+            int idade;
+            try {
+                idade = Integer.parseInt(leitor.nextLine().trim());
+            } catch (NumberFormatException e) {
+                throw new AndroideInvalidoException("Idade inválida! Digite um número inteiro.", e);
+            }
             if (idade < 0) {
-                throw new IllegalArgumentException("Idade não pode ser negativa.");
+                throw new AndroideInvalidoException("Idade não pode ser negativa.");
             }
 
             System.out.println("Qual o modelo do Androide?");
@@ -179,22 +184,20 @@ public class Oficina {
                 case "4" -> new Nautilus(nome, idade,0,80,80,80,0);
                 case "5" -> new Tita(nome, idade,0,80,80,80,0);
                 case "6" -> new FalcaoOrbital(nome, idade,0,80,80,80,0);
-                default -> throw new IllegalArgumentException("Modelo inválido: " + modelo);
+                default -> throw new AndroideInvalidoException("Modelo inválido: " + modelo);
             };
 
-            if (this.androidesCadastrados.add(androide)) {
-                System.out.println("Seu androide foi cadastrado com sucesso!");
-                if (this.androideSelecionado == null) {
-                    this.androideSelecionado = androide;
-                    System.out.println("O androide foi selecioado automaticamente!");
-                }
-                this.qntdcriados++;
-            } else {
-                System.out.println("Androide duplicado! Já existe um androide idêntico cadastrado.");
+            if (!this.androidesCadastrados.add(androide)) {
+                throw new AndroideInvalidoException("Androide duplicado! Já existe um androide idêntico cadastrado.");
             }
-        } catch (NumberFormatException e) {
-            System.out.println("Idade inválida! Digite um número inteiro.");
-        } catch (IllegalArgumentException e) {
+
+            System.out.println("Seu androide foi cadastrado com sucesso!");
+            if (this.androideSelecionado == null) {
+                this.androideSelecionado = androide;
+                System.out.println("O androide foi selecioado automaticamente!");
+            }
+            this.qntdcriados++;
+        } catch (AndroideInvalidoException e) {
             System.out.println("Erro no cadastro: " + e.getMessage());
         }
     }
@@ -223,26 +226,29 @@ public class Oficina {
     }
 
     public void selecionarAndroide(Scanner leitor) {
-        if (this.androidesCadastrados.isEmpty()) {
-            System.out.println("Nenhum androide cadastrado!");
-            return;
-        }
-        List<Androide> lista = new ArrayList<>(this.androidesCadastrados);
-        System.out.println("Selecione o androide:");
-        for (int i = 0; i < lista.size(); i++) {
-            Androide a = lista.get(i);
-            System.out.println((i + 1) + ". [" + a.getCodigoModelo() + "] " + a.getNome() + " (nível " + a.getNivel() + ")");
-        }
         try {
-            int escolha = Integer.parseInt(leitor.nextLine().trim()) - 1;
-            if (escolha >= 0 && escolha < lista.size()) {
-                this.androideSelecionado = lista.get(escolha);
-                System.out.println("Androide selecionado: " + this.androideSelecionado.getNome());
-            } else {
-                System.out.println("Opção inválida!");
+            if (this.androidesCadastrados.isEmpty()) {
+                throw new AndroideInvalidoException("Nenhum androide cadastrado!");
             }
-        } catch (NumberFormatException e) {
-            System.out.println("Digite um número válido!");
+            List<Androide> lista = new ArrayList<>(this.androidesCadastrados);
+            System.out.println("Selecione o androide:");
+            for (int i = 0; i < lista.size(); i++) {
+                Androide a = lista.get(i);
+                System.out.println((i + 1) + ". [" + a.getCodigoModelo() + "] " + a.getNome() + " (nível " + a.getNivel() + ")");
+            }
+            int escolha;
+            try {
+                escolha = Integer.parseInt(leitor.nextLine().trim()) - 1;
+            } catch (NumberFormatException e) {
+                throw new AndroideInvalidoException("Seleção inválida! Digite um número inteiro.", e);
+            }
+            if (escolha < 0 || escolha >= lista.size()) {
+                throw new AndroideInvalidoException("Índice de androide fora da faixa: " + (escolha + 1));
+            }
+            this.androideSelecionado = lista.get(escolha);
+            System.out.println("Androide selecionado: " + this.androideSelecionado.getNome());
+        } catch (AndroideInvalidoException e) {
+            System.out.println(e.getMessage());
         }
     }
 

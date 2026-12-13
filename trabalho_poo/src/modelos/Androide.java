@@ -240,24 +240,6 @@ public abstract class Androide {
         return false;
     }
 
-    protected void lubrificar(){}
-
-    public boolean verLubrificar(){
-        if(verificaAtivo()){
-            if(this.lubrificacao >= 90){
-                System.out.println("Lubrificação acima de 90%!");
-
-            }else{
-                lubrificar();
-                this.podeRecarregar = true;
-                return true;
-            }
-        }else{
-            System.out.println("Androide Desativado!");
-        }
-        return false;
-    }
-
     public boolean verLubrificar(Insumos insumo, Almoxarifado almoxarifado) {
         if (!verificaAtivo()) {
             System.out.println("Androide Desativado!");
