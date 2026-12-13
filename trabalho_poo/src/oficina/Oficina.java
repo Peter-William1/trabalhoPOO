@@ -161,6 +161,9 @@ public class Oficina {
             if (nome.trim().isEmpty()) {
                 throw new AndroideInvalidoException("Nome não pode ser vazio.");
             }
+            if (nome.contains(";")) {
+                throw new AndroideInvalidoException("Nome não pode ter ';' ");
+            }
 
             System.out.println("Digite a idade do Androide:");
             int idade;
@@ -309,7 +312,7 @@ public class Oficina {
                 exportarEstatisticasCSV();
                 break;
             case "2":
-                System.out.println("Digite o caminho do arquivo CSV (ex: dados/androides.csv):");
+                System.out.println("Digite o caminho do arquivo CSV (ex: ../dados/androides.csv):");
                 String caminho = leitor.nextLine().trim();
                 cadastrarAndroide(caminho);
                 break;
@@ -454,18 +457,18 @@ public class Oficina {
 
         Map<String, String> est = new LinkedHashMap<>();
         est.put("TOTAL_ANDROIDES_CRIADOS", String.valueOf(this.qntdcriados));
-        est.put("FALCAO", String.valueOf(this.qntdmodelo.getOrDefault("Falcao", 0)));
-        est.put("FALCAO_ORBITAL", String.valueOf(this.qntdmodelo.getOrDefault("Falcao Orbital", 0)));
-        est.put("HOLO", String.valueOf(this.qntdmodelo.getOrDefault("Holo", 0)));
-        est.put("NAUTILUS", String.valueOf(this.qntdmodelo.getOrDefault("Nautilus", 0)));
-        est.put("SENTINELA", String.valueOf(this.qntdmodelo.getOrDefault("Sentinela", 0)));
-        est.put("TITA", String.valueOf(this.qntdmodelo.getOrDefault("Tita", 0)));
+        est.put("FALCAO",                  String.valueOf(this.qntdmodelo.getOrDefault("Falcao", 0)));
+        est.put("FALCAO_ORBITAL",          String.valueOf(this.qntdmodelo.getOrDefault("Falcao Orbital", 0)));
+        est.put("HOLO",                    String.valueOf(this.qntdmodelo.getOrDefault("Holo", 0)));
+        est.put("NAUTILUS",                String.valueOf(this.qntdmodelo.getOrDefault("Nautilus", 0)));
+        est.put("SENTINELA",               String.valueOf(this.qntdmodelo.getOrDefault("Sentinela", 0)));
+        est.put("TITA",                    String.valueOf(this.qntdmodelo.getOrDefault("Tita", 0)));
         est.put("ANDROIDE_MAIOR_NIVEL", maior == null ? "Nenhum" : maior.getNome() + " (nivel " + maior.getNivel() + ")");
         est.put("ANDROIDE_MENOR_NIVEL", menor == null ? "Nenhum" : menor.getNome() + " (nivel " + menor.getNivel() + ")");
-        est.put("ANDROIDES_ATIVOS", String.valueOf(ativos));
-        est.put("ANDROIDES_DESATIVADOS", String.valueOf(inativos));
-        est.put("TURNO_ATUAL", String.valueOf(this.turno));
-        est.put("TURNO_TEMPO_UTILIZADO", String.valueOf(this.unitempo));
+        est.put("ANDROIDES_ATIVOS",        String.valueOf(ativos));
+        est.put("ANDROIDES_DESATIVADOS",   String.valueOf(inativos));
+        est.put("TURNO_ATUAL",             String.valueOf(this.turno));
+        est.put("TURNO_TEMPO_UTILIZADO",   String.valueOf(this.unitempo));
 
         for (Map.Entry<Insumos, Integer> entry : this.almoxarifado.getEstoque().entrySet()) {
             est.put("INSUMO_" + entry.getKey().name(), String.valueOf(entry.getValue()));
@@ -607,16 +610,19 @@ public class Oficina {
         switch (opcao){
             case "1":
                 if (this.androideSelecionado.verificaTreinar()) {
+					System.out.println("Treino Realizado com sucesso");
                     passarTempo();
                 }
                 break;
             case "2":
                 if (this.androideSelecionado.verificaMapear()) {
+					System.out.println("Setor mapeado com sucesso");
                     passarTempo();
                 }
                 break;
             case "3":
                 if (this.androideSelecionado.verificaDiagnostico()) {
+					System.out.println("Diagnóstico feito com sucesso");
                     passarTempo();
                 }
                 break;
@@ -631,6 +637,7 @@ public class Oficina {
                     int escolha = Integer.parseInt(leitor.nextLine()) - 1;
                     if (escolha >= 0 && escolha < lista.length) {
                         if (this.androideSelecionado.verLubrificar(lista[escolha], this.almoxarifado)) {
+							System.out.println("Lubrificação feito com sucesso");
                             passarTempo();
                         }
                     } else {
@@ -657,11 +664,13 @@ public class Oficina {
                 break;
             case "9":
                 if (this.androideSelecionado.verificaRecarregar()) {
+					System.out.println("Regarregamento feito com sucesso");
                     passarTempo();
                 }
                 break;
             case "10":
                 if (this.androideSelecionado.verDisputaRob()) {
+					System.out.println("Disputa ocorreu com sucesso");
                     passarTempo();
                 }
                 break;
